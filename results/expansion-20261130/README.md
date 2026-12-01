@@ -4,17 +4,17 @@ The roster includes the original 13 tasks and 87 reviewed additions. The 50 task
 
 ## GPT-5.6 Luna High success rates
 
-Interim snapshot from Dec. 1, 2026 at 12:16 PM EST. The hint rows use the same 100 tasks and 101 matched task and repetition pairs out of 300 planned. Across both conditions, 203 of 600 attempts have reported outcomes. In the first scheduled repetition across all 100 tasks, general hints yielded 5/100 passes and physics hints yielded 18/100 passes. The JSON results also list 1 started attempts awaiting their matching outcome.
+Interim snapshot from Dec. 1, 2026 at 4:32 PM EST. The hint rows use the same 100 tasks and 200 matched task and repetition pairs out of 300 planned. Across both conditions, 400 of 600 attempts have reported outcomes. In the first scheduled repetition across all 100 tasks, general hints yielded 5/100 passes and physics hints yielded 18/100 passes.
 
 | Condition | Passes / attempts | Pass rate | Scored failures | Agent timeouts | Verifier timeouts | Other execution errors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Unhinted qualification | 0 / 300 | 0.0% | 300 | 0 | 0 | 0 |
-| General hint | 5 / 101 | 5.0% | 73 | 20 | 0 | 3 |
-| Physics hint | 18 / 101 | 17.8% | 61 | 19 | 0 | 3 |
+| General hint | 15 / 200 | 7.5% | 144 | 35 | 1 | 5 |
+| Physics hint | 43 / 200 | 21.5% | 120 | 32 | 0 | 5 |
 
 The unhinted row reports the trials used to select the tasks, so it measures qualification. The general hint tells the solver to check and test its implementation. The physics hint gives a task-specific physical principle. Each matched pair uses the same task inputs, grader, runtime and time limits. Task and condition order were shuffled before running. [Frozen hint plan with exact prompts](hint-plan.json)
 
-A pass requires a completed native turn, reward 1 and no execution exception. The pass rate includes all started attempts in the matched set, including timeouts. The other execution error column includes 6 network stream disconnections. [Results JSON](hint-results.json) · [Per-attempt evidence](hint-attempts.json)
+A pass requires a completed native turn, reward 1 and no execution exception. The pass rate includes all started attempts in the matched set, including timeouts. The other execution error column includes 6 network stream disconnections. It also includes 4 API rate-limit errors. [Results JSON](hint-results.json) · [Per-attempt evidence](hint-attempts.json)
 
 ## Unhinted qualification and physics audit
 

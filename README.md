@@ -3,7 +3,7 @@
 This release contains **100 physics benchmark tasks**, with the original 13 snapshots and 87 reviewed additions. All 100 scored zero in three completed unhinted GPT-5.6 Luna High qualification attempts. [Task roster](results/task-roster.json) · [Fifty new tasks](results/expansion-20261130/new-tasks.md) · [Physics and interfaces](TASKS.md)
 
 <!-- luna-high-release-results -->
-**Luna High** scored **0/300** on unhinted qualification, with zero timeouts. The interim paired study measured **5.0%** with general hints and **17.8%** with physics hints (101 attempts per condition across 100 tasks). [Success rates, physics audit and evidence](results/expansion-20261130/README.md)
+**Luna High** scored **0/300** on unhinted qualification, with zero timeouts. The interim paired study measured **7.5%** with general hints and **21.5%** with physics hints (200 attempts per condition across 100 tasks). [Success rates, physics audit and evidence](results/expansion-20261130/README.md)
 <!-- end luna-high-release-results -->
 
 ## Run the November tasks
