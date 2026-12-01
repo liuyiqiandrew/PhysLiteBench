@@ -1,0 +1,5 @@
+# Commensurate Ising magnetization
+
+This original constrained spin problem uses low-temperature domains and ring parity from [Princeton's physics preliminary exams](https://phy.princeton.edu/academics/graduate-program/degree-requirements/preliminary-exams). When the exact count equals an arc length, opposite pure arcs make an atom in the preparation event. Otherwise the surviving event is of order 1/N. It can come from two mixed arcs or from one pure arc and an allowed occupation of the other.
+
+At one of the saturation boundaries a fixed nonzero minority count can be accommodated with one wall at an arc edge or two walls bounding a microscopic interior domain. The latter has order N possible locations and competes at the same order as the one-wall case. The sign of the fixed count offset determines which saturation boundaries are accessible. The oracle sums domain inventories and integrates over two mixed arcs. The reference independently uses Bessel occupation densities and finite integer compositions. The completed shortcut keeps the pure-arc atoms at an exact hit but drops the one-pure-arc contributions for a nonzero offset.

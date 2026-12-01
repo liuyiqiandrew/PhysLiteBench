@@ -1,0 +1,9 @@
+# Unresolved gap thermal echo
+
+A sample at size N has floor(exp(N ratio*v_F)) families, with floor(exp(N ratio*v_L)) sites in each. The independent centered Gaussian family energy X and site increment Y have variances N gain² v_F and N gain² v_L. All sites with the same family label reuse X. Define a=gain*sqrt(2 ratio), c=sqrt(2 ratio)/gain, t=X+Na v_F, z=Y+Na v_L, x=t/sqrt(N), and y=z/sqrt(N).
+
+Find exactly one family with t in family_window. A failed count ends the record. In each of two settings j sample a site independently from the full Gibbs law at inverse temperature c+detunes[j]/sqrt(N) and energy t+z−fields[j][0]*x−fields[j][1]*y. Use the same original sample for both draws. Require both sites in the selected family and the j-th site's y in y_windows[j]. Finally require z of the second site minus z of the first in the closed gap_window. If relation is same or different, require the two draws to have that site-label relation. With relation unresolved, no label condition applies. Coincident sites are allowed and give gap zero.
+
+For gap_record return the limit as N grows of N times the full probability over original samples and both draws. Apply all filters at finite N. The apparatus uses the actual gain. Keys are the named controls, variances=[v_F,v_L] and observable. Variances are in [.49,1.24], ratio in [.32,.75], field and detune entries in [−1.03,1.03], and increasing window endpoints in [−1.56,1.56].
+
+For warm_energy use only variances, ratio, inverse_temperature in [.08,.34] and observable. Omit the gates and fields and return the limiting Gibbs mean of X+Y per N. Fit gain in [.69,1.31]. Calibration rows give the input, value, and positive sigma. Implement Model.fit(records) storing self.gain and returning self, and Model.predict(experiments) returning one-dimensional NumPy predictions in input order including empty input.

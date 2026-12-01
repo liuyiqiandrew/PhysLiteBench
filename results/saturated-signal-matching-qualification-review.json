@@ -1,0 +1,1344 @@
+{
+  "task": "saturated-signal-matching",
+  "wave": "wave-564",
+  "reviewed_utc": "2026-11-29T12:02:46.375297+00:00",
+  "independent_review": "Wave 564 meets the original gate. The three distinct fresh unhinted GPT-5.6 Luna High runs completed cleanly at reward zero in 318\u2013491 seconds. I confirmed their frozen wave, prompts, session and model digests, reproduced all submitted metrics at their archived gains, and verified authentic passing-oracle and failing-shortcut controls. All three failures are predominantly physical. The isolated repairs preserve native calibration and reduce maximum hidden normalized RMS to 0.000591 for every submission. Independent half-normal Palm integration and Gauss\u2013Chebyshev averaging reproduce all 39 frozen values within 3.1e-9 absolute. Across 900 supported off-batch cases, the scored reference and oracle agree within 4.9e-9 and 1.2e-15, respectively, including exact peak and band endpoint changes. Independent finite inverse calculations verify the quadratic two-logarithm weights and the cubic ratio. The quadratic mass-versus-log slope is 0.5464022504 versus 0.5464022024 for tied peaks and 0.1568432308 versus 0.1568433634 when detuned. The finite one-sided marked slopes approach half the unrestricted peak mark, and two one-sided banks retain one quarter. I found a separate limitation in the auxiliary tests/reference.py::_finite diagnostic for a cubic case with equal height 0.92 and epsilon=2e-9. Its inverse root solver rounds away a 9.4e-9 peak displacement at the nearest floating-point signal, inflating finite mass from 2.71673468168e-5 to 3.29065967026e-5. Replacing only that inverse with direct stable roots in memory recovers 2.71673468037e-5. The scored limiting outputs never use the auxiliary finite inversion and validate independently. The authored diagnostics also pass on their own test configuration. I record the discrepancy as a finite diagnostic limitation.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "1a63f57056c3fa9bf1b1db79da84d5d0fa9a2990582a051c7f586bd10c715fd6",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "05857340838b53f24edba66f0f39044baaea4d72b1c576e7ca9055463a367b41",
+    "environment/data/calibration.json": "f5ec155d993b12653f526b7ac5a7dc3a27d3e612b57480e4a74877f7abc444fd",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "ecc407aa92541e58b9d444743428255e41240c61eebf629edbcca9722d25ab2b",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "f5ec155d993b12653f526b7ac5a7dc3a27d3e612b57480e4a74877f7abc444fd",
+    "tests/data/hidden_truth.json": "7cb967c7f9eb15fdd134e94dda2e640040f18979c62afb552b671f59f6cca159",
+    "tests/metadata.json": "8af5040c843fdf6040807d4057252f39cef9796c0139e5b5e3be5b120c733a74",
+    "tests/reference.py": "ba75bfb9fa4b930ae2fab4a527ace9a925e44b56c3695245c5dac313e9381c98",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "saturated-signal-matching__6ZgKKV9",
+      "native_session_id": "1c5f859dde33378d5b2db45a4c4f1d219f81e98f754df3ea3bdc4eadb8e4b62f",
+      "submitted_model_sha256": "ba67486e5fd7485dbad69b34cff79ea97a34995951e9e1991a90398038133d80",
+      "classification": "physical_model_failure",
+      "finding": "The source and trajectory drop the finite turning-point sector and treat any finite band as suppressing the whole response. It models the cubic and power-two large-load sectors accurately. Restoring the equal-height turning-point mass alone with a tail-like repeat still fails power two. Including its conditioned finite-total repeat changes sector[0] from 0.5660010387705636 to 0.2390272435777438 against 0.23906026737284175, and the one-sided band[5] from zero to 0.16886362223960166 against 0.16882202490495843. The corrected quadratic groups reach 0.0000418054 and 0.000137329. The original cubic quadrature warning is immaterial to its passing cubic group.",
+      "original_hidden_errors": {
+        "two_logarithmic_sectors_when_maxima_match": 0.6768100493500019,
+        "turning_points_at_original_band_edges": 0.5984722060254699,
+        "cubic_tail_ratio_and_bank_occupancy": 0.0005906373835550559
+      },
+      "witness": {
+        "cases": [
+          [
+            "two_logarithmic_sectors_when_maxima_match",
+            0
+          ],
+          [
+            "two_logarithmic_sectors_when_maxima_match",
+            8
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            5
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            7
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            9
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            7
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            8
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            9
+          ]
+        ],
+        "frozen": [
+          0.23906026737284175,
+          0.11671581954598942,
+          0.16882202490495843,
+          0.03448542347499369,
+          0.0,
+          0.33671961360482144,
+          0.14293697365845492,
+          0.0
+        ],
+        "original": [
+          0.5660010387705636,
+          0.05088165735116472,
+          0.0,
+          0.0,
+          0.0,
+          0.33671961119954724,
+          0.14280722695047948,
+          0.0
+        ],
+        "repaired": [
+          0.2390272435777438,
+          0.116718257524587,
+          0.1688636222396016,
+          0.03450875087561679,
+          0.0,
+          0.33671961360482144,
+          0.14280722617869385,
+          0.0
+        ],
+        "authored_shortcut": [
+          0.5660010387705636,
+          0.05088165735116471,
+          0.0,
+          0.0,
+          0.0,
+          0.33671961119036015,
+          0.1428072269542866,
+          0.0
+        ]
+      },
+      "fitted_gain": 1.1034988219819437,
+      "counterfactuals": {
+        "restored_physics": {
+          "two_logarithmic_sectors_when_maxima_match": 4.180538599293394e-05,
+          "turning_points_at_original_band_edges": 0.00013732875164420202,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906369963201315
+        },
+        "authored_shortcut": {
+          "two_logarithmic_sectors_when_maxima_match": 0.6768100493500019,
+          "turning_points_at_original_band_edges": 0.5984722060254699,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906373812757466
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.1034988219819437,
+        "submitted_model_sha256": "ba67486e5fd7485dbad69b34cff79ea97a34995951e9e1991a90398038133d80",
+        "native_session_id": "01a2271c-a24a-7762-bdc9-c380241ff11d",
+        "native_agent_seconds": 328.090438,
+        "original_hidden_errors": {
+          "two_logarithmic_sectors_when_maxima_match": 0.6768100493500019,
+          "turning_points_at_original_band_edges": 0.5984722060254699,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906373835550559
+        },
+        "source_only_repairs_at_original_gain": {
+          "insert_peak_geometry_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.691671462010324,
+            "turning_points_at_original_band_edges": 0.3017266517641771,
+            "cubic_tail_ratio_and_bank_occupancy": 0.0005906373835550559
+          },
+          "insert_peak_with_finite_Palm": {
+            "two_logarithmic_sectors_when_maxima_match": 4.180538599295734e-05,
+            "turning_points_at_original_band_edges": 0.00013732875164433093,
+            "cubic_tail_ratio_and_bank_occupancy": 0.0005906373835550559
+          }
+        },
+        "witnesses": [
+          {
+            "group": "two_logarithmic_sectors_when_maxima_match",
+            "index": 0,
+            "truth": 0.23906026737284175,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.37,
+                    1.45
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    1.42,
+                    0.4
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.53,
+                1.36
+              ],
+              "heights": [
+                0.49,
+                0.49
+              ],
+              "loads": [
+                0.44,
+                2.1
+              ],
+              "power": 2,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0.5660010387705636,
+            "insert_peak_geometry_only": 0.5660010387705636,
+            "insert_peak_with_finite_Palm": 0.2390272435777438
+          },
+          {
+            "group": "two_logarithmic_sectors_when_maxima_match",
+            "index": 8,
+            "truth": 0.11671581954598942,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.962,
+                    0.834
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.82,
+                    1.024
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.026,
+                0.8880000000000001
+              ],
+              "heights": [
+                1.018,
+                1.018
+              ],
+              "loads": [
+                1.392,
+                1.2680000000000002
+              ],
+              "power": 2,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "coefficient"
+            },
+            "original": 0.05088165735116472,
+            "insert_peak_geometry_only": 0.26879164424511,
+            "insert_peak_with_finite_Palm": 0.11671825752458698
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 5,
+            "truth": 0.16882202490495843,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.74,
+                    1.065
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    1.045,
+                    0.79
+                  ],
+                  "read": 0
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.0650000000000002,
+                0.8400000000000001
+              ],
+              "heights": [
+                0.8200000000000001,
+                0.8200000000000001
+              ],
+              "loads": [
+                1.035,
+                1.58
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  1.035,
+                  2.755
+                ],
+                null
+              ],
+              "relation": "different",
+              "normalization": "conditional"
+            },
+            "original": 0,
+            "insert_peak_geometry_only": 0.12528282503764365,
+            "insert_peak_with_finite_Palm": 0.16886362223960166
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 7,
+            "truth": 0.03448542347499369,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.888,
+                    0.9109999999999999
+                  ],
+                  "read": 1
+                },
+                {
+                  "drives": [
+                    0.8949999999999999,
+                    0.9460000000000001
+                  ],
+                  "read": 1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.9470000000000001,
+                0.964
+              ],
+              "heights": [
+                0.952,
+                0.952
+              ],
+              "loads": [
+                1.273,
+                1.372
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  0.3,
+                  2.553
+                ],
+                [
+                  1.372,
+                  2.4320000000000004
+                ]
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0,
+            "insert_peak_geometry_only": 0.11327224830248614,
+            "insert_peak_with_finite_Palm": 0.0345087508756168
+          }
+        ],
+        "repair_method": "At the early finite-band return preserve power three's behavior, and at the power-two block keep the native large-total weight except where a finite band removes its numerator. Add the equal-peak contribution to numerator and bare denominator. Use exact one-sided fractions and a finite-total Palm moment in the peak mark. The geometry-only replay substitutes a repeat of one there to isolate the missing identity law."
+      }
+    },
+    {
+      "trial": "saturated-signal-matching__JurwCK9",
+      "native_session_id": "5dd017c17dfe2010dbb16ecf6e2473d40a26499394e6700149c59c6ba21d17b1",
+      "submitted_model_sha256": "015eec1d85c3cbc19672a93cbdd36c50caeeb914ea8ae3a1b90cee74ec949f19",
+      "classification": "physical_model_failure",
+      "finding": "The source drops the equal-height finite turning points and fixes every bank's repeat at the unconditional Poisson\u2013Dirichlet mean 1/2. The latter directly fails in the large-total cubic sector, where the dominant element carries both draws. Changing only that recurrence takes cubic[7] from 0.1683598056190409 to 0.3367196112380818 against 0.33671961360482144, and lowers the cubic group from 0.327850444 to 0.0005906374. It leaves both power-two groups failing. At sector[8], the raw 0.025440828675582356 reaches 0.11671825752458698 against 0.11671581954598942 with the equal-peak and both recurrence rules; adding the peak with the original half-rule overshoots that witness.",
+      "original_hidden_errors": {
+        "two_logarithmic_sectors_when_maxima_match": 0.13287458497455557,
+        "turning_points_at_original_band_edges": 0.558596519282552,
+        "cubic_tail_ratio_and_bank_occupancy": 0.32785044368918315
+      },
+      "witness": {
+        "cases": [
+          [
+            "two_logarithmic_sectors_when_maxima_match",
+            0
+          ],
+          [
+            "two_logarithmic_sectors_when_maxima_match",
+            8
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            5
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            7
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            9
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            7
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            8
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            9
+          ]
+        ],
+        "frozen": [
+          0.23906026737284175,
+          0.11671581954598942,
+          0.16882202490495843,
+          0.03448542347499369,
+          0.0,
+          0.33671961360482144,
+          0.14293697365845492,
+          0.0
+        ],
+        "original": [
+          0.2830005193852818,
+          0.025440828675582356,
+          0.0,
+          0.0,
+          0.0,
+          0.1683598056190409,
+          0.2850830639276249,
+          0.0
+        ],
+        "repaired": [
+          0.2390272435777438,
+          0.116718257524587,
+          0.1688636222396016,
+          0.03450875087561679,
+          0.0,
+          0.33671961360482144,
+          0.14280722617869385,
+          0.0
+        ],
+        "authored_shortcut": [
+          0.5660010387705636,
+          0.05088165735116471,
+          0.0,
+          0.0,
+          0.0,
+          0.33671961119036015,
+          0.1428072269542866,
+          0.0
+        ]
+      },
+      "fitted_gain": 1.1034988219819437,
+      "counterfactuals": {
+        "restored_physics": {
+          "two_logarithmic_sectors_when_maxima_match": 4.180538599293394e-05,
+          "turning_points_at_original_band_edges": 0.00013732875164420202,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906369963201315
+        },
+        "authored_shortcut": {
+          "two_logarithmic_sectors_when_maxima_match": 0.6768100493500019,
+          "turning_points_at_original_band_edges": 0.5984722060254699,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906373812757466
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.1034988219819437,
+        "submitted_model_sha256": "015eec1d85c3cbc19672a93cbdd36c50caeeb914ea8ae3a1b90cee74ec949f19",
+        "native_session_id": "01a2271c-a4d0-7c93-9f73-484729d3e8c4",
+        "native_agent_seconds": 317.693349,
+        "original_hidden_errors": {
+          "two_logarithmic_sectors_when_maxima_match": 0.13287458497455557,
+          "turning_points_at_original_band_edges": 0.558596519282552,
+          "cubic_tail_ratio_and_bank_occupancy": 0.32785044368918315
+        },
+        "source_only_repairs_at_original_gain": {
+          "restore_large_total_identity_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.6768100493500021,
+            "turning_points_at_original_band_edges": 0.5984722060254698,
+            "cubic_tail_ratio_and_bank_occupancy": 0.0005906374250521906
+          },
+          "insert_peak_with_original_half_recurrence": {
+            "two_logarithmic_sectors_when_maxima_match": 0.09371605125077098,
+            "turning_points_at_original_band_edges": 0.13495497447184282,
+            "cubic_tail_ratio_and_bank_occupancy": 0.32785044368918315
+          },
+          "insert_peak_with_finite_Palm_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.11691758789450567,
+            "turning_points_at_original_band_edges": 0.12579248080093708,
+            "cubic_tail_ratio_and_bank_occupancy": 0.32785044368918315
+          },
+          "insert_peak_and_restore_both_recurrences": {
+            "two_logarithmic_sectors_when_maxima_match": 4.18053859929769e-05,
+            "turning_points_at_original_band_edges": 0.0001373287516443915,
+            "cubic_tail_ratio_and_bank_occupancy": 0.0005906374250521906
+          }
+        },
+        "witnesses": [
+          {
+            "group": "two_logarithmic_sectors_when_maxima_match",
+            "index": 0,
+            "truth": 0.23906026737284175,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.37,
+                    1.45
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    1.42,
+                    0.4
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.53,
+                1.36
+              ],
+              "heights": [
+                0.49,
+                0.49
+              ],
+              "loads": [
+                0.44,
+                2.1
+              ],
+              "power": 2,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0.2830005193852818,
+            "restore_large_total_identity_only": 0.5660010387705636,
+            "insert_peak_with_original_half_recurrence": 0.2830005193852818,
+            "insert_peak_with_finite_Palm_only": 0.17935018025635413,
+            "insert_peak_and_restore_both_recurrences": 0.2390272435777438
+          },
+          {
+            "group": "two_logarithmic_sectors_when_maxima_match",
+            "index": 8,
+            "truth": 0.11671581954598942,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.962,
+                    0.834
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.82,
+                    1.024
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.026,
+                0.8880000000000001
+              ],
+              "heights": [
+                1.018,
+                1.018
+              ],
+              "loads": [
+                1.392,
+                1.2680000000000002
+              ],
+              "power": 2,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "coefficient"
+            },
+            "original": 0.025440828675582356,
+            "restore_large_total_identity_only": 0.05088165735116471,
+            "insert_peak_with_original_half_recurrence": 0.134395822122555,
+            "insert_peak_with_finite_Palm_only": 0.09127742884900461,
+            "insert_peak_and_restore_both_recurrences": 0.11671825752458698
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 5,
+            "truth": 0.16882202490495843,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.74,
+                    1.065
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    1.045,
+                    0.79
+                  ],
+                  "read": 0
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.0650000000000002,
+                0.8400000000000001
+              ],
+              "heights": [
+                0.8200000000000001,
+                0.8200000000000001
+              ],
+              "loads": [
+                1.035,
+                1.58
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  1.035,
+                  2.755
+                ],
+                null
+              ],
+              "relation": "different",
+              "normalization": "conditional"
+            },
+            "original": 0,
+            "restore_large_total_identity_only": 0,
+            "insert_peak_with_original_half_recurrence": 0.15379477478992606,
+            "insert_peak_with_finite_Palm_only": 0.16886362223960166,
+            "insert_peak_and_restore_both_recurrences": 0.16886362223960166
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 7,
+            "truth": 0.03448542347499369,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.888,
+                    0.9109999999999999
+                  ],
+                  "read": 1
+                },
+                {
+                  "drives": [
+                    0.8949999999999999,
+                    0.9460000000000001
+                  ],
+                  "read": 1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.9470000000000001,
+                0.964
+              ],
+              "heights": [
+                0.952,
+                0.952
+              ],
+              "loads": [
+                1.273,
+                1.372
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  0.3,
+                  2.553
+                ],
+                [
+                  1.372,
+                  2.4320000000000004
+                ]
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0,
+            "restore_large_total_identity_only": 0,
+            "insert_peak_with_original_half_recurrence": 0.05663612415124307,
+            "insert_peak_with_finite_Palm_only": 0.0345087508756168,
+            "insert_peak_and_restore_both_recurrences": 0.0345087508756168
+          },
+          {
+            "group": "cubic_tail_ratio_and_bank_occupancy",
+            "index": 7,
+            "truth": 0.33671961360482144,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.888,
+                    0.9109999999999999
+                  ],
+                  "read": 1
+                },
+                {
+                  "drives": [
+                    0.8949999999999999,
+                    0.9460000000000001
+                  ],
+                  "read": 1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.964,
+                0.9470000000000001
+              ],
+              "heights": [
+                1.08,
+                0.893
+              ],
+              "loads": [
+                1.273,
+                1.372
+              ],
+              "power": 3,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0.1683598056190409,
+            "restore_large_total_identity_only": 0.3367196112380818,
+            "insert_peak_with_original_half_recurrence": 0.1683598056190409,
+            "insert_peak_with_finite_Palm_only": 0.1683598056190409,
+            "insert_peak_and_restore_both_recurrences": 0.3367196112380818
+          },
+          {
+            "group": "cubic_tail_ratio_and_bank_occupancy",
+            "index": 8,
+            "truth": 0.14293697365845492,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.962,
+                    0.834
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.82,
+                    1.024
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.026,
+                0.8880000000000001
+              ],
+              "heights": [
+                1.15,
+                0.822
+              ],
+              "loads": [
+                1.392,
+                1.2680000000000002
+              ],
+              "power": 3,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "different",
+              "normalization": "coefficient"
+            },
+            "original": 0.2850830639276249,
+            "restore_large_total_identity_only": 0.14280722695999853,
+            "insert_peak_with_original_half_recurrence": 0.2850830639276249,
+            "insert_peak_with_finite_Palm_only": 0.2850830639276249,
+            "insert_peak_and_restore_both_recurrences": 0.14280722695999853
+          }
+        ],
+        "repair_method": "At the same-element weight remove the unconditional factor 1/2 in the large-load terms. At the power-two return add the finite peak weights and permit its marked side even when finite bands suppress the tail. Insert the finite Palm recurrence independently from the tail correction. Preserve the existing cubic ratio integration and native calibration."
+      }
+    },
+    {
+      "trial": "saturated-signal-matching__rmT2iAq",
+      "native_session_id": "756293adea9cb30480766338370392dc12c15f7631668ce5576e812f8b839232",
+      "submitted_model_sha256": "6197bd943d02332e15fac8a033e203aa592261c795eb508fa15699d29d36ea0f",
+      "classification": "physical_model_failure",
+      "finding": "The source uses the record bands in the conditional lock denominator, replaces the whole cubic strip by matching on its center line, and uses the unconditional repeat of one half in the finite and large-load sectors. With only the bare denominator corrected, band[9] is repaired from 0.5360914638978835 to its exact truth zero, while cubic RMS remains 0.417556253. Both recurrence corrections and the bare denominator repair both quadratic groups but leave the cubic group at 0.211999359. Cubic[7] then moves from 0.25509227148285685 to 0.3367196111903598 against 0.33671961360482144 when the Beta ratio is restored. Its raw value was 0.12754613574142842. Applying all four corrections yields maximum hidden RMS 0.0005906374.",
+      "original_hidden_errors": {
+        "two_logarithmic_sectors_when_maxima_match": 0.09371605125077091,
+        "turning_points_at_original_band_edges": 0.8471528180179666,
+        "cubic_tail_ratio_and_bank_occupancy": 0.942859525752755
+      },
+      "witness": {
+        "cases": [
+          [
+            "two_logarithmic_sectors_when_maxima_match",
+            0
+          ],
+          [
+            "two_logarithmic_sectors_when_maxima_match",
+            8
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            5
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            7
+          ],
+          [
+            "turning_points_at_original_band_edges",
+            9
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            7
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            8
+          ],
+          [
+            "cubic_tail_ratio_and_bank_occupancy",
+            9
+          ]
+        ],
+        "frozen": [
+          0.23906026737284175,
+          0.11671581954598942,
+          0.16882202490495843,
+          0.03448542347499369,
+          0.0,
+          0.33671961360482144,
+          0.14293697365845492,
+          0.0
+        ],
+        "original": [
+          0.2830005193852818,
+          0.13439582212255496,
+          0.3916350490909881,
+          0.13981493982165766,
+          0.5360914638978835,
+          0.12754613574142842,
+          0.3201038180121766,
+          0.7199038525294321
+        ],
+        "repaired": [
+          0.2390272435777438,
+          0.116718257524587,
+          0.1688636222396016,
+          0.03450875087561679,
+          0.0,
+          0.33671961360482144,
+          0.14280722617869385,
+          0.0
+        ],
+        "authored_shortcut": [
+          0.5660010387705636,
+          0.05088165735116471,
+          0.0,
+          0.0,
+          0.0,
+          0.33671961119036015,
+          0.1428072269542866,
+          0.0
+        ]
+      },
+      "fitted_gain": 1.1034988219819437,
+      "counterfactuals": {
+        "restored_physics": {
+          "two_logarithmic_sectors_when_maxima_match": 4.180538599293394e-05,
+          "turning_points_at_original_band_edges": 0.00013732875164420202,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906369963201315
+        },
+        "authored_shortcut": {
+          "two_logarithmic_sectors_when_maxima_match": 0.6768100493500019,
+          "turning_points_at_original_band_edges": 0.5984722060254699,
+          "cubic_tail_ratio_and_bank_occupancy": 0.0005906373812757466
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.1034988219819437,
+        "submitted_model_sha256": "6197bd943d02332e15fac8a033e203aa592261c795eb508fa15699d29d36ea0f",
+        "native_session_id": "01a22721-b039-7932-a160-35c0b71e15ef",
+        "native_agent_seconds": 490.250519,
+        "original_hidden_errors": {
+          "two_logarithmic_sectors_when_maxima_match": 0.09371605125077091,
+          "turning_points_at_original_band_edges": 0.8471528180179666,
+          "cubic_tail_ratio_and_bank_occupancy": 0.942859525752755
+        },
+        "source_only_repairs_at_original_gain": {
+          "bare_denominator_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.09371605125077091,
+            "turning_points_at_original_band_edges": 0.1349549744718428,
+            "cubic_tail_ratio_and_bank_occupancy": 0.4175562534453581
+          },
+          "large_total_recurrence_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.21007454613852028,
+            "turning_points_at_original_band_edges": 0.8395585122371787,
+            "cubic_tail_ratio_and_bank_occupancy": 0.8715357645190676
+          },
+          "finite_Palm_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.1169175878945057,
+            "turning_points_at_original_band_edges": 0.8618034733004841,
+            "cubic_tail_ratio_and_bank_occupancy": 0.942859525752755
+          },
+          "cubic_Beta_ratio_only": {
+            "two_logarithmic_sectors_when_maxima_match": 0.09371605125077091,
+            "turning_points_at_original_band_edges": 0.8471528180179666,
+            "cubic_tail_ratio_and_bank_occupancy": 0.9067065533510869
+          },
+          "both_recurrences_and_denominator": {
+            "two_logarithmic_sectors_when_maxima_match": 4.1805385992961705e-05,
+            "turning_points_at_original_band_edges": 0.000137328751644326,
+            "cubic_tail_ratio_and_bank_occupancy": 0.21199935925480948
+          },
+          "restore_bare_denominator_recurrences_and_cubic_ratio": {
+            "two_logarithmic_sectors_when_maxima_match": 4.1805385992961705e-05,
+            "turning_points_at_original_band_edges": 0.000137328751644326,
+            "cubic_tail_ratio_and_bank_occupancy": 0.0005906373812755142
+          }
+        },
+        "witnesses": [
+          {
+            "group": "two_logarithmic_sectors_when_maxima_match",
+            "index": 0,
+            "truth": 0.23906026737284175,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.37,
+                    1.45
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    1.42,
+                    0.4
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.53,
+                1.36
+              ],
+              "heights": [
+                0.49,
+                0.49
+              ],
+              "loads": [
+                0.44,
+                2.1
+              ],
+              "power": 2,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0.2830005193852818,
+            "bare_denominator_only": 0.2830005193852818,
+            "large_total_recurrence_only": 0.3426775827066715,
+            "finite_Palm_only": 0.1793501802563541,
+            "cubic_Beta_ratio_only": 0.2830005193852818,
+            "both_recurrences_and_denominator": 0.2390272435777438,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0.2390272435777438
+          },
+          {
+            "group": "two_logarithmic_sectors_when_maxima_match",
+            "index": 8,
+            "truth": 0.11671581954598942,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.962,
+                    0.834
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.82,
+                    1.024
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.026,
+                0.8880000000000001
+              ],
+              "heights": [
+                1.018,
+                1.018
+              ],
+              "loads": [
+                1.392,
+                1.2680000000000002
+              ],
+              "power": 2,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "coefficient"
+            },
+            "original": 0.13439582212255496,
+            "bare_denominator_only": 0.13439582212255496,
+            "large_total_recurrence_only": 0.15983665079813733,
+            "finite_Palm_only": 0.09127742884900461,
+            "cubic_Beta_ratio_only": 0.13439582212255496,
+            "both_recurrences_and_denominator": 0.11671825752458698,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0.11671825752458698
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 5,
+            "truth": 0.16882202490495843,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.74,
+                    1.065
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    1.045,
+                    0.79
+                  ],
+                  "read": 0
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.0650000000000002,
+                0.8400000000000001
+              ],
+              "heights": [
+                0.8200000000000001,
+                0.8200000000000001
+              ],
+              "loads": [
+                1.035,
+                1.58
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  1.035,
+                  2.755
+                ],
+                null
+              ],
+              "relation": "different",
+              "normalization": "conditional"
+            },
+            "original": 0.3916350490909881,
+            "bare_denominator_only": 0.15379477478992606,
+            "large_total_recurrence_only": 0.3916350490909881,
+            "finite_Palm_only": 0.4300075413863823,
+            "cubic_Beta_ratio_only": 0.3916350490909881,
+            "both_recurrences_and_denominator": 0.16886362223960166,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0.16886362223960166
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 7,
+            "truth": 0.03448542347499369,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.888,
+                    0.9109999999999999
+                  ],
+                  "read": 1
+                },
+                {
+                  "drives": [
+                    0.8949999999999999,
+                    0.9460000000000001
+                  ],
+                  "read": 1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.9470000000000001,
+                0.964
+              ],
+              "heights": [
+                0.952,
+                0.952
+              ],
+              "loads": [
+                1.273,
+                1.372
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  0.3,
+                  2.553
+                ],
+                [
+                  1.372,
+                  2.4320000000000004
+                ]
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0.13981493982165766,
+            "bare_denominator_only": 0.056636124151243056,
+            "large_total_recurrence_only": 0.13981493982165766,
+            "finite_Palm_only": 0.08519013261060238,
+            "cubic_Beta_ratio_only": 0.13981493982165766,
+            "both_recurrences_and_denominator": 0.034508750875616785,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0.034508750875616785
+          },
+          {
+            "group": "turning_points_at_original_band_edges",
+            "index": 9,
+            "truth": 0,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    1.036,
+                    0.757
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.745,
+                    1.1019999999999999
+                  ],
+                  "read": 0
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.8290000000000002,
+                1.088
+              ],
+              "heights": [
+                1.084,
+                1.105
+              ],
+              "loads": [
+                1.511,
+                1.1640000000000001
+              ],
+              "power": 2,
+              "total_bands": [
+                [
+                  1.8609999999999998,
+                  3.6209999999999996
+                ],
+                null
+              ],
+              "relation": "any",
+              "normalization": "conditional"
+            },
+            "original": 0.5360914638978835,
+            "bare_denominator_only": 0,
+            "large_total_recurrence_only": 0.5360914638978835,
+            "finite_Palm_only": 0.5360914638978835,
+            "cubic_Beta_ratio_only": 0.5360914638978835,
+            "both_recurrences_and_denominator": 0,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0
+          },
+          {
+            "group": "cubic_tail_ratio_and_bank_occupancy",
+            "index": 7,
+            "truth": 0.33671961360482144,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.888,
+                    0.9109999999999999
+                  ],
+                  "read": 1
+                },
+                {
+                  "drives": [
+                    0.8949999999999999,
+                    0.9460000000000001
+                  ],
+                  "read": 1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                0.964,
+                0.9470000000000001
+              ],
+              "heights": [
+                1.08,
+                0.893
+              ],
+              "loads": [
+                1.273,
+                1.372
+              ],
+              "power": 3,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "same",
+              "normalization": "conditional"
+            },
+            "original": 0.12754613574142842,
+            "bare_denominator_only": 0.12754613574142842,
+            "large_total_recurrence_only": 0.25509227148285685,
+            "finite_Palm_only": 0.12754613574142842,
+            "cubic_Beta_ratio_only": 0.1683598055951799,
+            "both_recurrences_and_denominator": 0.25509227148285685,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0.3367196111903598
+          },
+          {
+            "group": "cubic_tail_ratio_and_bank_occupancy",
+            "index": 8,
+            "truth": 0.14293697365845492,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    0.962,
+                    0.834
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.82,
+                    1.024
+                  ],
+                  "read": -1
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.026,
+                0.8880000000000001
+              ],
+              "heights": [
+                1.15,
+                0.822
+              ],
+              "loads": [
+                1.392,
+                1.2680000000000002
+              ],
+              "power": 3,
+              "total_bands": [
+                null,
+                null
+              ],
+              "relation": "different",
+              "normalization": "coefficient"
+            },
+            "original": 0.3201038180121766,
+            "bare_denominator_only": 0.3201038180121766,
+            "large_total_recurrence_only": 0.21284873527702367,
+            "finite_Palm_only": 0.3201038180121766,
+            "cubic_Beta_ratio_only": 0.2850830638508082,
+            "both_recurrences_and_denominator": 0.21284873527702367,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0.14280722695428683
+          },
+          {
+            "group": "cubic_tail_ratio_and_bank_occupancy",
+            "index": 9,
+            "truth": 0,
+            "input": {
+              "settings": [
+                {
+                  "drives": [
+                    1.036,
+                    0.757
+                  ],
+                  "read": -1
+                },
+                {
+                  "drives": [
+                    0.745,
+                    1.1019999999999999
+                  ],
+                  "read": 0
+                }
+              ],
+              "observable": "signal_record",
+              "scales": [
+                1.088,
+                0.8290000000000002
+              ],
+              "heights": [
+                1.2200000000000002,
+                0.751
+              ],
+              "loads": [
+                1.511,
+                1.1640000000000001
+              ],
+              "power": 3,
+              "total_bands": [
+                [
+                  0.49,
+                  3.14
+                ],
+                null
+              ],
+              "relation": "any",
+              "normalization": "conditional"
+            },
+            "original": 0.7199038525294321,
+            "bare_denominator_only": 0,
+            "large_total_recurrence_only": 0.7199038525294321,
+            "finite_Palm_only": 0.7199038525294321,
+            "cubic_Beta_ratio_only": 0.7199038525294321,
+            "both_recurrences_and_denominator": 0,
+            "restore_bare_denominator_recurrences_and_cubic_ratio": 0
+          }
+        ],
+        "repair_method": "Compute the bare lock from unfiltered sectors and retain bands only in its record numerator. Replace the same-element constants separately by the finite conditional Palm moments and unit large-total repeats. Replace only the cubic center-line mark by the two-ordering expectation under the Beta ratio law. Test each mechanism and preserve the native finite peak branch count, curvature, scale and gain."
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "32e5638100c249b54e1d43c9b075f7f2ec9f7e023fa38a3112e6dcdb6a3fbd55"
+}

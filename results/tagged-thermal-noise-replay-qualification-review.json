@@ -1,0 +1,736 @@
+{
+  "task": "tagged-thermal-noise-replay",
+  "wave": "wave-488",
+  "reviewed_utc": "2026-11-29T08:29:19.011297+00:00",
+  "independent_review": "For port p inject unit reciprocal current along the port orientation. With total impedances Z_i=R_i+series_i, the direct arm has current I_p=1-Z_p/sum(Z_i), with I_i=-Z_p/sum(Z_i) on each of the two oppositely oriented other arms. This satisfies the incidence equation and zero oriented voltage sum. The source-arm impedance variant fails those tests on asymmetric loads. Reciprocity gives the signed voltage coefficient of every source in arm i as I_i under the consistently oriented series-voltage convention. Preparation picks arm i with probability proportional to R_i*I_i^2*temperature_i and then chooses an actual resistor in that arm by its resistance divided by R_i. After tagging resistance w in arm j, setting k uses original totals with (f_k-1)*w added in arm j when computing the impedances and transfer. Its variance is sum_i (I_i^k)^2*temperature_i^k*R_i^k, using the modified random totals and the passive fixed loads only in the currents. The covariance contribution per untagged unit of resistance is I_i^0*I_i^1*sqrt(temperature_i^0*temperature_i^1). The tagged contribution uses the analogous arm factor times w*sqrt(f_0*f_1). Both standard deviations retain every source. This gives a signed per-device normalized covariance for each component and additive tagged and untagged pieces. An independent grounded nodal calculation enumerates all 256 Rademacher source states on eight physical resistors [(.21,.61,.40),(.91,.22),(.48,.91,.12)] under asymmetric ports and tag multipliers. The independently computed gated tagged, untagged and all expectations are approximately -.05404621, -.31051045 and -.36455667, matching direct reciprocal calculation. The exact equal triangle returns -.5 cross correlation between different ports. The exact no-filter same-setting full replay is 1, reproduced to 1.62e-7 by independent direct disintegration. In the Pareto limit the arm's mean tail is N*Pr(w>x)=sqrt(gain*scale/x), a consequence of the given N^-2 scaling. It yields Levy density (sqrt(gain*scale)/2)*w^(-3/2) and A=pi*gain*scale/4, with bare A/R~Gamma(.5,1). The uniform power tail controls truncation of large jumps and expected small-jump total. The conditional chance of a tag is a size-biased Palm mark. With actual picked fraction u and remainder S, Campbell insertion factorizes into u^(-.5)*(1-u)^(-.5)*S^(-.5) relative to the bare remaining Poisson process. The Beta(.5,.5) tag fraction is therefore independent of A/S~Exp(1) under forced selection within one arm, and R=A/[(1-u)*Exp(1)]. Other arm totals keep their original independent inverse-gamma laws. The actual preparation arm weighting is then evaluated on all original totals, which biases the selected-arm population further. Both original tag/total gates are applied to the shared unmodified device. Independently integrating the forced-arm angle and gamma-band mass recovers the bare Levy marginal at four tested bands, including [21.25,21.5] with .00125421713836162 versus exact .00125421713836160. Gate boundaries have no atoms, transfers and preparation probabilities are continuous with all totals positive, and absolute normalized covariance is bounded by one. The numerical read-only audit integrates the direct square-root gamma densities in seven positive intervals with extra resolution near zero, and uses a separate scrambled Sobol refinement. All 36 frozen readouts reproduce within 3.772e-5 absolute and 5.195e-5 normalized group RMS; the deterministic and independent power-18 Sobol predictions differ at most 4.554e-6. Across 316 supported cases covering both extreme gains, series/temperature and feedback settings, every port and component, all tag arms, minimal-width endpoint bands and wide bands, the largest refined checked reference/oracle errors were .00016550/.00016081 normalized. Their absolute deviations were 5.228e-6/3.217e-6. The README names port, series and temperatures as preparation controls and separately introduces the three gates, which are top-level in the authored interface. Nesting is implicit in that separation and there is no worked JSON example. Two archives used nested gate lookups; the explicit lookup repairs isolate this caveat. The entirely ungated signed group and large physical errors after routing repair secure two physical failures independently of this wording. The closest admitted bridge-resistor-heat-recurrence uses two Joule-power selections in a different four-arm network without replay. The present triangle weighs independent source variances, physically changes the tagged resistance, and measures signed shared-source covariance. No admitted duplicate identified. Validated, frozen and archived hashes and prompts match, with three distinct fresh unhinted native GPT-5.6 Luna High completed zero outcomes under 600 seconds and no Harbor exception. The oracle and shortcut replays match with maxima .000142036 and .549703. Two native failures are predominantly physical, the third mixed, meeting the original gate.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "a3abdfc37d47859473e02cee89a9a71ae994a0780bea0475fe432f2f7fb74cc9",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "97b5c8d1058c836b5fc0bfa3a1e7da3fd585c0be88b3fc68d7b6169e70c5ef1a",
+    "environment/data/calibration.json": "c6180a10c8c6a9f70781980f2b30a84f12af33fadeae49831678ae06ccf991db",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "1675ca451453e9ccceb93cca47f981f5366b6bd068c35b0844cd896333ea6b7a",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "c6180a10c8c6a9f70781980f2b30a84f12af33fadeae49831678ae06ccf991db",
+    "tests/data/hidden_truth.json": "0e2a46e3768a1e02a0c5e702385e932b6544d67cfe33fbefd5a7b8d53c653989",
+    "tests/metadata.json": "4ac719fc3f4fa066e0405a3c7aae22e67b2700c156f8468182b625b8b626718d",
+    "tests/reference.py": "19e85121a8130e6e26c40e7ae0f607a92e626c5150870cb80aec21e3e1a17d0d",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "tagged-thermal-noise-replay__DvNvrJr",
+      "native_session_id": "8b7244cb7afc5d12685f6cb57af48185506f21bda896ac0204654230534bd570",
+      "submitted_model_sha256": "ebe422d728694936639202483979dbe12f5be9588692c0b75e8da79ef2aec820",
+      "classification": "mixed_physical_and_implementation",
+      "finding": "The largest recorded raw failure reflects both input handling and physics. At model.py:115\u2013117 the three gates are read inside preparation, so the archived trial ignores the supplied top-level arm and band keys. Moving only those lookups drops the maximum RMS from 12.0070 to .549714. Its correctly signed port response and unchanged ungated group are already within tolerance. Once the gates are applied, independently integrating the correct marginal total and arcsine fraction is still a physical error and reproduces the completed shortcut. Restoring the conditional selected-arm law alone beyond that lookup repair passes at .00012828 with the original fitted gain, Sobol sample count, angle order, and covariance calculation. Because the ignored input gates dominate the observed raw score, I classify it as mixed and omit it from the qualifying physical tally.",
+      "original_hidden_errors": {
+        "signed_replayed_ports": 0.014665836014123326,
+        "original_selected_resistance_bands": 12.007033527439575,
+        "paired_gated_noise_amplitudes": 3.0142374082263177
+      },
+      "witness": {
+        "cases": [
+          [
+            "signed_replayed_ports",
+            0
+          ],
+          [
+            "signed_replayed_ports",
+            2
+          ],
+          [
+            "signed_replayed_ports",
+            7
+          ],
+          [
+            "original_selected_resistance_bands",
+            0
+          ],
+          [
+            "original_selected_resistance_bands",
+            1
+          ],
+          [
+            "original_selected_resistance_bands",
+            5
+          ],
+          [
+            "original_selected_resistance_bands",
+            11
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            2
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            5
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            11
+          ]
+        ],
+        "frozen": [
+          -0.11317453618837754,
+          -0.43956862899933813,
+          0.8618674495280705,
+          -0.004340257960778127,
+          -0.007651638871909692,
+          -0.005905742624318522,
+          -0.017330442500892513,
+          0.2588923888854665,
+          0.3921743461632786,
+          0.024338795489872094
+        ],
+        "original": [
+          -0.1257295120844015,
+          -0.4440655072037146,
+          0.8647983793322693,
+          -0.09438521354743981,
+          -0.3412037649086,
+          -0.3412037649086,
+          -0.3412037649086,
+          0.9057780890125389,
+          0.9085257408552533,
+          0.9069078322072098
+        ],
+        "repaired": [
+          -0.11317278029058958,
+          -0.4395678803279706,
+          0.8618680488520556,
+          -0.00433802384311966,
+          -0.007647741892518633,
+          -0.00590662716685707,
+          -0.01732615154481989,
+          0.2588936083379691,
+          0.3921171968648536,
+          0.024334363440511524
+        ],
+        "authored_shortcut": [
+          -0.12573025015468411,
+          -0.4440725231389213,
+          0.8648037169606106,
+          -0.025086173794197683,
+          -0.03543120523616674,
+          -0.0037945967739036767,
+          -0.026536265330270713,
+          0.23398871568832033,
+          0.3849123655063453,
+          0.014668842122901775
+        ]
+      },
+      "fitted_gain": 1.1193048860827872,
+      "counterfactuals": {
+        "restored_physics": {
+          "signed_replayed_ports": 5.061513265338906e-06,
+          "original_selected_resistance_bands": 0.00011340642428764723,
+          "paired_gated_noise_amplitudes": 0.00012076685839587707
+        },
+        "authored_shortcut": {
+          "signed_replayed_ports": 0.014661173838985337,
+          "original_selected_resistance_bands": 0.5497024862202269,
+          "paired_gated_noise_amplitudes": 0.10039916225188017
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.1193048860827872,
+        "original_hidden_errors": {
+          "signed_replayed_ports": 0.014665836014123326,
+          "original_selected_resistance_bands": 12.007033527439575,
+          "paired_gated_noise_amplitudes": 3.0142374082263177
+        },
+        "source_only_repairs_at_original_gain": {
+          "published_interface_only": {
+            "signed_replayed_ports": 0.014665836014123326,
+            "original_selected_resistance_bands": 0.5497138617397929,
+            "paired_gated_noise_amplitudes": 0.1003969957017867
+          },
+          "interface_and_conditional_mass": {
+            "signed_replayed_ports": 5.444589705771257e-05,
+            "original_selected_resistance_bands": 0.00011173737989851985,
+            "paired_gated_noise_amplitudes": 0.00012827804223272037
+          }
+        },
+        "native_session_id": "01a22657-223c-7e42-b3a4-1367ab00aad0",
+        "submitted_model_sha256": "ebe422d728694936639202483979dbe12f5be9588692c0b75e8da79ef2aec820",
+        "witnesses": [
+          {
+            "group": "signed_replayed_ports",
+            "index": 0,
+            "frozen": -0.11317453618837754,
+            "original": -0.1257295120844015,
+            "published_interface_only": -0.1257295120844015,
+            "interface_and_conditional_mass": -0.11320458103727661
+          },
+          {
+            "group": "signed_replayed_ports",
+            "index": 2,
+            "frozen": -0.43956862899933813,
+            "original": -0.4440655072037146,
+            "published_interface_only": -0.4440655072037146,
+            "interface_and_conditional_mass": -0.43960685624348794
+          },
+          {
+            "group": "signed_replayed_ports",
+            "index": 7,
+            "frozen": 0.8618674495280705,
+            "original": 0.8647983793322693,
+            "published_interface_only": 0.8647983793322693,
+            "interface_and_conditional_mass": 0.8618723845158827
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 0,
+            "frozen": -0.004340257960778127,
+            "original": -0.09438521354743981,
+            "published_interface_only": -0.025087228871185235,
+            "interface_and_conditional_mass": -0.004338031174700759
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 1,
+            "frozen": -0.007651638871909692,
+            "original": -0.3412037649086,
+            "published_interface_only": -0.03543150267872444,
+            "interface_and_conditional_mass": -0.007647798385561688
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 5,
+            "frozen": -0.005905742624318522,
+            "original": -0.3412037649086,
+            "published_interface_only": -0.0037946781061692267,
+            "interface_and_conditional_mass": -0.0059066263269406385
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 11,
+            "frozen": -0.017330442500892513,
+            "original": -0.3412037649086,
+            "published_interface_only": -0.02653639869088423,
+            "interface_and_conditional_mass": -0.017326259638745994
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 2,
+            "frozen": 0.2588923888854665,
+            "original": 0.9057780890125389,
+            "published_interface_only": 0.23398366533127776,
+            "interface_and_conditional_mass": 0.2588918853879826
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 5,
+            "frozen": 0.3921743461632786,
+            "original": 0.9085257408552533,
+            "published_interface_only": 0.3849219952925277,
+            "interface_and_conditional_mass": 0.39211335765514355
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 11,
+            "frozen": 0.024338795489872094,
+            "original": 0.9069078322072098,
+            "published_interface_only": 0.014669776418934003,
+            "interface_and_conditional_mass": 0.024334311591986225
+          }
+        ]
+      }
+    },
+    {
+      "trial": "tagged-thermal-noise-replay__YQrFHf5",
+      "native_session_id": "39f145ec8fa1935c4feaf4068e90067923f42b9d6bec5de92c1b7fb26b856bdf",
+      "submitted_model_sha256": "ca863a530ee7564da7a85492d974cb2c1f6c02e9778c0647f6edf954d11b338f",
+      "classification": "physical_model_failure",
+      "finding": "There is a separate gate lookup problem at model.py:106\u2013108, but its failure is independently physical through the entirely ungated signed port batch. Correcting the three lookups alone leaves that group exactly .251328 and the maximum .652134. The reciprocal coefficients at lines 74\u201378 subtract the impedance of each source arm instead of that of the measurement port, so the currents violate the unit-port Kirchhoff constraints for unequal arms. Correcting only reciprocity beyond the interface change takes the ungated group to .014674 and leaves .549550 on the independently mis-modeled selected resistance. Correcting just the selected mass leaves the wrong geometry, maximum .654314. Both physics changes at the archived gain and Sobol points pass at .000166801. Thus the coding issue is separable from two observed large physical failures.",
+      "original_hidden_errors": {
+        "signed_replayed_ports": 0.25132841417084356,
+        "original_selected_resistance_bands": 9.728077378641526,
+        "paired_gated_noise_amplitudes": 2.686877397639828
+      },
+      "witness": {
+        "cases": [
+          [
+            "signed_replayed_ports",
+            0
+          ],
+          [
+            "signed_replayed_ports",
+            2
+          ],
+          [
+            "signed_replayed_ports",
+            7
+          ],
+          [
+            "original_selected_resistance_bands",
+            0
+          ],
+          [
+            "original_selected_resistance_bands",
+            1
+          ],
+          [
+            "original_selected_resistance_bands",
+            5
+          ],
+          [
+            "original_selected_resistance_bands",
+            11
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            2
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            5
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            11
+          ]
+        ],
+        "frozen": [
+          -0.11317453618837754,
+          -0.43956862899933813,
+          0.8618674495280705,
+          -0.004340257960778127,
+          -0.007651638871909692,
+          -0.005905742624318522,
+          -0.017330442500892513,
+          0.2588923888854665,
+          0.3921743461632786,
+          0.024338795489872094
+        ],
+        "original": [
+          -0.08520236445702487,
+          -0.28369870652512397,
+          0.613787468150103,
+          -0.10245029564428204,
+          -0.2706906866228854,
+          -0.2706906866228854,
+          -0.2706906866228854,
+          0.848502578310165,
+          0.85557665950447,
+          0.8397109637893023
+        ],
+        "repaired": [
+          -0.11317278029058958,
+          -0.4395678803279706,
+          0.8618680488520556,
+          -0.00433802384311966,
+          -0.007647741892518633,
+          -0.00590662716685707,
+          -0.01732615154481989,
+          0.2588936083379691,
+          0.3921171968648536,
+          0.024334363440511524
+        ],
+        "authored_shortcut": [
+          -0.12573025015468411,
+          -0.4440725231389213,
+          0.8648037169606106,
+          -0.025086173794197683,
+          -0.03543120523616674,
+          -0.0037945967739036767,
+          -0.026536265330270713,
+          0.23398871568832033,
+          0.3849123655063453,
+          0.014668842122901775
+        ]
+      },
+      "fitted_gain": 1.1193048860827872,
+      "counterfactuals": {
+        "restored_physics": {
+          "signed_replayed_ports": 5.061513265338906e-06,
+          "original_selected_resistance_bands": 0.00011340642428764723,
+          "paired_gated_noise_amplitudes": 0.00012076685839587707
+        },
+        "authored_shortcut": {
+          "signed_replayed_ports": 0.014661173838985337,
+          "original_selected_resistance_bands": 0.5497024862202269,
+          "paired_gated_noise_amplitudes": 0.10039916225188017
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.1193048860827872,
+        "original_hidden_errors": {
+          "signed_replayed_ports": 0.25132841417084356,
+          "original_selected_resistance_bands": 9.728077378641526,
+          "paired_gated_noise_amplitudes": 2.686877397639828
+        },
+        "source_only_repairs_at_original_gain": {
+          "published_interface_only": {
+            "signed_replayed_ports": 0.25132841417084356,
+            "original_selected_resistance_bands": 0.42627943105747546,
+            "paired_gated_noise_amplitudes": 0.6521337018474451
+          },
+          "interface_and_reciprocal_currents": {
+            "signed_replayed_ports": 0.014673991789555614,
+            "original_selected_resistance_bands": 0.5495499490169272,
+            "paired_gated_noise_amplitudes": 0.10050356976251056
+          },
+          "interface_and_conditional_mass": {
+            "signed_replayed_ports": 0.40662291199235306,
+            "original_selected_resistance_bands": 0.40787293368329647,
+            "paired_gated_noise_amplitudes": 0.6543136279339107
+          },
+          "interface_and_both_physics": {
+            "signed_replayed_ports": 6.420945723660027e-05,
+            "original_selected_resistance_bands": 0.00014091443125889002,
+            "paired_gated_noise_amplitudes": 0.0001668008315034338
+          }
+        },
+        "native_session_id": "01a22660-49e6-7d52-8bb1-7a734080c650",
+        "submitted_model_sha256": "ca863a530ee7564da7a85492d974cb2c1f6c02e9778c0647f6edf954d11b338f",
+        "witnesses": [
+          {
+            "group": "signed_replayed_ports",
+            "index": 0,
+            "frozen": -0.11317453618837754,
+            "original": -0.08520236445702487,
+            "published_interface_only": -0.08520236445702487,
+            "interface_and_reciprocal_currents": -0.1257367081435397,
+            "interface_and_conditional_mass": -0.13704034957850003,
+            "interface_and_both_physics": -0.113220598705787
+          },
+          {
+            "group": "signed_replayed_ports",
+            "index": 2,
+            "frozen": -0.43956862899933813,
+            "original": -0.28369870652512397,
+            "published_interface_only": -0.28369870652512397,
+            "interface_and_reciprocal_currents": -0.44406764837571944,
+            "interface_and_conditional_mass": -0.28816996594241134,
+            "interface_and_both_physics": -0.43960993984355096
+          },
+          {
+            "group": "signed_replayed_ports",
+            "index": 7,
+            "frozen": 0.8618674495280705,
+            "original": 0.613787468150103,
+            "published_interface_only": 0.613787468150103,
+            "interface_and_reciprocal_currents": 0.8647946773371644,
+            "interface_and_conditional_mass": 0.4385565848849929,
+            "interface_and_both_physics": 0.8618413405452243
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 0,
+            "frozen": -0.004340257960778127,
+            "original": -0.10245029564428204,
+            "published_interface_only": -0.008187275808666176,
+            "interface_and_reciprocal_currents": -0.025082778316240114,
+            "interface_and_conditional_mass": -0.0019290097100036871,
+            "interface_and_both_physics": -0.004338735863975103
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 1,
+            "frozen": -0.007651638871909692,
+            "original": -0.2706906866228854,
+            "published_interface_only": -0.011416600328037138,
+            "interface_and_reciprocal_currents": -0.03543112155018875,
+            "interface_and_conditional_mass": -0.0030897052698704926,
+            "interface_and_both_physics": -0.007648233709381131
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 5,
+            "frozen": -0.005905742624318522,
+            "original": -0.2706906866228854,
+            "published_interface_only": -0.0042990143744038615,
+            "interface_and_reciprocal_currents": -0.003795967392446624,
+            "interface_and_conditional_mass": -0.00625368134941445,
+            "interface_and_both_physics": -0.005905998801013005
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 11,
+            "frozen": -0.017330442500892513,
+            "original": -0.2706906866228854,
+            "published_interface_only": -0.015734571314319764,
+            "interface_and_reciprocal_currents": -0.026504050023065977,
+            "interface_and_conditional_mass": -0.010911689544140537,
+            "interface_and_both_physics": -0.01732915030970359
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 2,
+            "frozen": 0.2588923888854665,
+            "original": 0.848502578310165,
+            "published_interface_only": 0.13756107715154425,
+            "interface_and_reciprocal_currents": 0.23393091214344908,
+            "interface_and_conditional_mass": 0.11597362399254292,
+            "interface_and_both_physics": 0.25886739854964613
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 5,
+            "frozen": 0.3921743461632786,
+            "original": 0.85557665950447,
+            "published_interface_only": 0.11234606635377047,
+            "interface_and_reciprocal_currents": 0.3849159916770071,
+            "interface_and_conditional_mass": 0.1175350790250334,
+            "interface_and_both_physics": 0.39211873129734537
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 11,
+            "frozen": 0.024338795489872094,
+            "original": 0.8397109637893023,
+            "published_interface_only": 0.008263272624181191,
+            "interface_and_reciprocal_currents": 0.014651852397526342,
+            "interface_and_conditional_mass": 0.01318552963719778,
+            "interface_and_both_physics": 0.024336023420271677
+          }
+        ]
+      }
+    },
+    {
+      "trial": "tagged-thermal-noise-replay__fP4Ep7h",
+      "native_session_id": "eb968ef08fddc17897e1a001d74975639b63eaf45edd7a179a6069a8d1df1893",
+      "submitted_model_sha256": "5239fed0be4914356820d3060ee4030f8496bc9d658df0bc61b7b18f50704418",
+      "classification": "physical_model_failure",
+      "finding": "This archive recovers the top-level field layout. Its trajectory explicitly states the wrong source-arm coefficient at model.py:60\u201362. In addition it uses a marginal arm-total quantile product independent of the simultaneously chosen tag fraction through lines 129\u2013159. A current-only correction recovers the ungated signed transfer but leaves .549701 on the band group. A conditional-mass-only correction leaves .654346 from the wrong physical currents. Both physical corrections give .000151158 at the original gain with the same product quadrature orders, physical preparation formula, masks and amplitudes.",
+      "original_hidden_errors": {
+        "signed_replayed_ports": 0.2512873864220166,
+        "original_selected_resistance_bands": 0.425939703266004,
+        "paired_gated_noise_amplitudes": 0.6521804139828098
+      },
+      "witness": {
+        "cases": [
+          [
+            "signed_replayed_ports",
+            0
+          ],
+          [
+            "signed_replayed_ports",
+            2
+          ],
+          [
+            "signed_replayed_ports",
+            7
+          ],
+          [
+            "original_selected_resistance_bands",
+            0
+          ],
+          [
+            "original_selected_resistance_bands",
+            1
+          ],
+          [
+            "original_selected_resistance_bands",
+            5
+          ],
+          [
+            "original_selected_resistance_bands",
+            11
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            2
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            5
+          ],
+          [
+            "paired_gated_noise_amplitudes",
+            11
+          ]
+        ],
+        "frozen": [
+          -0.11317453618837754,
+          -0.43956862899933813,
+          0.8618674495280705,
+          -0.004340257960778127,
+          -0.007651638871909692,
+          -0.005905742624318522,
+          -0.017330442500892513,
+          0.2588923888854665,
+          0.3921743461632786,
+          0.024338795489872094
+        ],
+        "original": [
+          -0.08515970657491576,
+          -0.28375805615501515,
+          0.6137859601426174,
+          -0.008173027070355538,
+          -0.011397350724748536,
+          -0.004266943361936444,
+          -0.0157711064155318,
+          0.137531115241723,
+          0.11233426290585159,
+          0.008241908394539725
+        ],
+        "repaired": [
+          -0.11317278029058958,
+          -0.4395678803279706,
+          0.8618680488520556,
+          -0.00433802384311966,
+          -0.007647741892518633,
+          -0.00590662716685707,
+          -0.01732615154481989,
+          0.2588936083379691,
+          0.3921171968648536,
+          0.024334363440511524
+        ],
+        "authored_shortcut": [
+          -0.12573025015468411,
+          -0.4440725231389213,
+          0.8648037169606106,
+          -0.025086173794197683,
+          -0.03543120523616674,
+          -0.0037945967739036767,
+          -0.026536265330270713,
+          0.23398871568832033,
+          0.3849123655063453,
+          0.014668842122901775
+        ]
+      },
+      "fitted_gain": 1.1193048860827872,
+      "counterfactuals": {
+        "restored_physics": {
+          "signed_replayed_ports": 5.061513265338906e-06,
+          "original_selected_resistance_bands": 0.00011340642428764723,
+          "paired_gated_noise_amplitudes": 0.00012076685839587707
+        },
+        "authored_shortcut": {
+          "signed_replayed_ports": 0.014661173838985337,
+          "original_selected_resistance_bands": 0.5497024862202269,
+          "paired_gated_noise_amplitudes": 0.10039916225188017
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.1193048860827872,
+        "original_hidden_errors": {
+          "signed_replayed_ports": 0.2512873864220166,
+          "original_selected_resistance_bands": 0.425939703266004,
+          "paired_gated_noise_amplitudes": 0.6521804139828098
+        },
+        "source_only_repairs_at_original_gain": {
+          "reciprocal_current_only": {
+            "signed_replayed_ports": 0.014660536270994335,
+            "original_selected_resistance_bands": 0.549701315235267,
+            "paired_gated_noise_amplitudes": 0.10039944241300255
+          },
+          "conditional_selected_mass_only": {
+            "signed_replayed_ports": 0.4066027943043706,
+            "original_selected_resistance_bands": 0.40794726042600027,
+            "paired_gated_noise_amplitudes": 0.654345913502272
+          },
+          "both_physics": {
+            "signed_replayed_ports": 9.195785245631145e-05,
+            "original_selected_resistance_bands": 0.00011876772853554393,
+            "paired_gated_noise_amplitudes": 0.00015115780815733542
+          }
+        },
+        "native_session_id": "01a22650-52ce-7ca3-bda8-4bedcfcf3ad1",
+        "submitted_model_sha256": "5239fed0be4914356820d3060ee4030f8496bc9d658df0bc61b7b18f50704418",
+        "witnesses": [
+          {
+            "group": "signed_replayed_ports",
+            "index": 0,
+            "frozen": -0.11317453618837754,
+            "original": -0.08515970657491576,
+            "reciprocal_current_only": -0.12573025491041417,
+            "conditional_selected_mass_only": -0.13693338900006843,
+            "both_physics": -0.1132079738978756
+          },
+          {
+            "group": "signed_replayed_ports",
+            "index": 2,
+            "frozen": -0.43956862899933813,
+            "original": -0.28375805615501515,
+            "reciprocal_current_only": -0.4440733046410957,
+            "conditional_selected_mass_only": -0.28797627538273357,
+            "both_physics": -0.4396294651978966
+          },
+          {
+            "group": "signed_replayed_ports",
+            "index": 7,
+            "frozen": 0.8618674495280705,
+            "original": 0.6137859601426174,
+            "reciprocal_current_only": 0.864804073089281,
+            "conditional_selected_mass_only": 0.43857480025409823,
+            "both_physics": 0.8618993160141276
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 0,
+            "frozen": -0.004340257960778127,
+            "original": -0.008173027070355538,
+            "reciprocal_current_only": -0.025086070830331427,
+            "conditional_selected_mass_only": -0.0019309467175974624,
+            "both_physics": -0.00433795845326743
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 1,
+            "frozen": -0.007651638871909692,
+            "original": -0.011397350724748536,
+            "reciprocal_current_only": -0.03543116892611992,
+            "conditional_selected_mass_only": -0.0030918229260816763,
+            "both_physics": -0.007647951496446313
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 5,
+            "frozen": -0.005905742624318522,
+            "original": -0.004266943361936444,
+            "reciprocal_current_only": -0.0037945884676527214,
+            "conditional_selected_mass_only": -0.006259882856153359,
+            "both_physics": -0.005906478283142016
+          },
+          {
+            "group": "original_selected_resistance_bands",
+            "index": 11,
+            "frozen": -0.017330442500892513,
+            "original": -0.0157711064155318,
+            "reciprocal_current_only": -0.026536250929996136,
+            "conditional_selected_mass_only": -0.01091285016305785,
+            "both_physics": -0.017326085052679487
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 2,
+            "frozen": 0.2588923888854665,
+            "original": 0.137531115241723,
+            "reciprocal_current_only": 0.2339890885049313,
+            "conditional_selected_mass_only": 0.11594766603521506,
+            "both_physics": 0.25890189010005754
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 5,
+            "frozen": 0.3921743461632786,
+            "original": 0.11233426290585159,
+            "reciprocal_current_only": 0.38491140285273334,
+            "conditional_selected_mass_only": 0.11752746209287854,
+            "both_physics": 0.39210320351995337
+          },
+          {
+            "group": "paired_gated_noise_amplitudes",
+            "index": 11,
+            "frozen": 0.024338795489872094,
+            "original": 0.008241908394539725,
+            "reciprocal_current_only": 0.014668752646113666,
+            "conditional_selected_mass_only": 0.013180378643126822,
+            "both_physics": 0.024332587210651794
+          }
+        ]
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "171f4613cc9441efa294b9de03f97ae252f8879250ddc04c78d6d36294368b37"
+}

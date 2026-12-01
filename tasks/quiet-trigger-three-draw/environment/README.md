@@ -1,0 +1,13 @@
+# Quiet trigger three-draw record
+
+A bank contains N actual resistors with independent resistances J=(gain*scale/N)² Y and P(Y>y)=y^(−1/2) for y≥1. Start an independent exponential clock of rate J on each resistor. Mark the actual resistor of the first ringing clock as the tag and disable its clock. Keep the shot if the first ring time is in `time_band` and no other clock rings through the following `quiet` units of time. The tagged resistor stays in the sample. Write J_* for its original resistance and R for the sum of the other original resistances.
+
+There are three `settings` in draw order. Each has `tag_drive`, `residue_drive`, `background`, and `read`. The tag's weight is tag_drive*J_*. Every other actual resistor has its original resistance times residue_drive. Include a fixed reference resistor with weight background. Use the same reference in all settings. Draw one actual element from all these weights. Require the selected element to be the tag for `read="tag"`, one of the other actual resistors for `"residue"`, the fixed reference for `"reference"`, or any for `"any"`. All three draws are independent given the frozen sample and its clock history.
+
+The `pattern` is `"all_same"` for three draws of one actual element, `"only_01"`, `"only_02"` or `"only_12"` for exactly that pair to use one actual element and the remaining draw to be distinct, `"distinct"` for three distinct actual elements, or `"any"`. A nonnull `tag_band` requires J_* in its interval and a nonnull `residue_band` requires R in its interval. The bands include their endpoints. Both bands, all three reads, and the pattern define record success.
+
+For `observable="quiet_record"` and `normalization="conditional"`, return the limiting probability of the record given only the first ring time and quiet requirements as N→∞. With `"joint"` include the clock requirements in the probability.
+
+The quiet_record keys are `observable`, `scale`, `time_band`, `quiet`, `settings`, `tag_band`, `residue_band`, `pattern`, and `normalization`. Scale is in [.47,1.42]. Time band endpoints are in [.16,2.34], with width at least .24. Quiet is in [0,1.81]. Nonnull tag and residue band endpoints are in [.12,9.2] and their widths are at least .27. Both drives are in [.35,1.53], and backgrounds in [.28,1.46].
+
+For `observable="reference_rate"` use only `drive` in [.26,1.71]. A separate reference has clock rate gain*drive. Return that rate. Gain lies in [.69,1.31]. `Model.fit(records)` takes `input`, `value` and positive `sigma`, sets self.gain and returns self. `Model.predict(experiments)` returns a one-dimensional NumPy array in input order including empty input.

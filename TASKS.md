@@ -1,6 +1,6 @@
 # Task physics
 
-The [active roster](results/task-roster.json) contains 50 evaluated snapshots. Each public README defines its apparatus and API, and AUTHOR.md gives the derivation. October outcomes below refer to their original batches.
+The [active roster](results/task-roster.json) contains 100 evaluated snapshots. The [latest task index](results/expansion-20261130/new-tasks.md) links to the fifty new task descriptions and physics reviews. Each public README defines its apparatus and API, and AUTHOR.md gives the derivation. October outcomes below refer to their original batches.
 
 The hierarchical-glass task compares a quenched two-level Gaussian tree with an independent-coordinate approximation that has the same warm caloric law. It measures common-parent, common-state and exact labelled leaf partitions for two through six replicas. Selection of a parent reweights its descendants by a fractional power of the subtree partition sum; ignoring this correlation caused all three reviewed failures.
 

@@ -1,0 +1,11 @@
+# Coarse address thermal return
+
+There are floor(exp(N ratio*v_F)) families, with floor(exp(N ratio*v_L)) sites in each. Family energies X and individual site increments Y are independent centered Gaussians of variances N gain² v_F and N gain² v_L. All sites in a family share its X. Set a=gain*sqrt(2 ratio), c=sqrt(2 ratio)/gain, t=X+Na v_F, z=Y+Na v_L, x=t/sqrt(N), and y=z/sqrt(N).
+
+Each family independently receives a uniform address in {1,...,K}, where K=floor(N^color_exponent). All its sites share that coarse address. In setting j a site's energy before address feedback is t+z−fields[0]*x−fields[1]*y, and the inverse temperature is c+detune/sqrt(N). Draw an actual site in setting 0 from the whole tree. In setting 1 lower the energy of every site whose family has the reported address of that first site by log(K)/c. Draw an actual site from the whole updated Gibbs ensemble. Both draws use the same original tree and address assignment.
+
+Require both sites to have the same physical family label. For relation same also require the same actual site. Different requires two distinct sites of that family, and either permits both. In draw j require its x in that setting's root_band and y in leaf_band if the respective bands are nonnull. The bands do not change the selections or the feedback.
+
+For address_record return the limit of sqrt(N)/log(N) times the probability of the complete record over original samples and draws. Apply everything at finite N. The apparatus uses the actual gain. Top-level keys are observable, variances=[v_F,v_L], ratio, color_exponent, settings and relation. Each of two settings has fields, detune, root_band and leaf_band. Variances are in [.49,1.24], ratio in [.32,.75], color_exponent is zero or in [.16,.43], fields and detunes are in [−1.03,1.03], and nonnull band endpoints increase in [−1.53,1.53].
+
+For warm_energy use only observable, variances, ratio and inverse_temperature in [.08,.34]. Use the bare Gibbs law without an address or fields and return the limiting mean X+Y per N. Fit gain in [.69,1.31]. Calibration rows give input, value and positive sigma. Implement Model.fit(records) storing self.gain and returning self, and Model.predict(experiments) returning one-dimensional NumPy predictions in input order including empty input.

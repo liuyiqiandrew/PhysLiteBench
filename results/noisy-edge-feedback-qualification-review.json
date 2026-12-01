@@ -1,0 +1,222 @@
+{
+  "task": "noisy-edge-feedback",
+  "wave": "wave-283",
+  "reviewed_utc": "2026-11-28T14:27:50.247064+00:00",
+  "independent_review": "Independent transformed Gaussian density, analytic site integral and conditional bulk cone reproduced all 41 frozen values within 2.74e-15 normalized RMS. Forty-eight supported corner cases agreed. The two scored submissions were replayed. Native prompt, sessions and both controls verified. One completed submission received reward zero from its own KeyError in the verifier's call to predict, with no native or Harbor exception. The two other failures are predominantly physical.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "7218287f788f7910e18ef0c791e400c0a87aec367707a284649d184ecaf4cd99",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "5eb2032565d2de7eac5cd483c6b43304f1028b4f6e9da80f04febd4a60ee1662",
+    "environment/data/calibration.json": "56407db81ef45866e8e54de015781ab214c0a66312bc4266f589b61b59b5992c",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "b1e478a26d8898c13f98da15ab976954273a9e60bfcca2dd6600525c03366620",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "56407db81ef45866e8e54de015781ab214c0a66312bc4266f589b61b59b5992c",
+    "tests/data/hidden_truth.json": "1ea9d0030332368bc4266eedf526aef6edac67b606c459a1324ed6fe46ab4168",
+    "tests/metadata.json": "c2ebaf28f4da43205a9fb420c6304ca24b41c98cf517b5aa4af96bef34035d8f",
+    "tests/reference.py": "21575376f77ab8fabc0cc8d0609656d6a89e3b9fed6c63f5a4e27b222e9c0339",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "noisy-edge-feedback__JnpRX26",
+      "native_session_id": "7023896c7e201b0053b7111fd7202bb7ca0d42c9532fd9d35f1499f8ad2bbb31",
+      "submitted_model_sha256": "b3b38b9e6584e985870f1c9c26a2d2f6abd45a3a527e27f4711a49703607626b",
+      "classification": "implementation_failure",
+      "finding": "The completed solver reads feedback as a top-level field, leading to a submitted-source KeyError during prediction and reward zero. A read-only replay correcting only that lookup still fails because its Gibbs cloud uses separate positive cuts.",
+      "original_hidden_errors": null,
+      "witness": {
+        "cases": [
+          [
+            "compensated_measurement",
+            0
+          ],
+          [
+            "conditioned_feedback",
+            0
+          ],
+          [
+            "conditioned_feedback",
+            1
+          ],
+          [
+            "feedback_with_residual_cuts",
+            0
+          ]
+        ],
+        "frozen": [
+          0.14160723557319196,
+          0.02846708493626507,
+          0.031709008494665014,
+          0.006323806426752945
+        ]
+      },
+      "counterfactual_evidence": {
+        "schema_repair_only_max_error": 0.322083,
+        "schema_repair_only_base": 0.03643275742
+      }
+    },
+    {
+      "trial": "noisy-edge-feedback__P5eu6m5",
+      "native_session_id": "c7d2d3f1868dd1f1aae2ac77246f5fdd4228b6c5a466c7300d9cf6b9436816ff",
+      "submitted_model_sha256": "414b6c71a68367700e8b6576904821cf7e9e6223cde21d5819006de779175979",
+      "classification": "physical_model_failure",
+      "finding": "It represents the root probability and selected site probability as separate Gibbs factors. This misses the coupled local, remote and atomic weights in the single Gibbs normalizer.",
+      "original_hidden_errors": {
+        "compensated_measurement": 0.00017818047121616955,
+        "conditioned_feedback": 0.33906817076308365,
+        "feedback_with_residual_cuts": 0.21728559868801128,
+        "warm_calibration": 0.00018068845157499553
+      },
+      "witness": {
+        "cases": [
+          [
+            "compensated_measurement",
+            0
+          ],
+          [
+            "conditioned_feedback",
+            0
+          ],
+          [
+            "conditioned_feedback",
+            1
+          ],
+          [
+            "feedback_with_residual_cuts",
+            0
+          ]
+        ],
+        "frozen": [
+          0.14160723557319196,
+          0.02846708493626507,
+          0.031709008494665014,
+          0.006323806426752945
+        ],
+        "original": [
+          0.1416184943868858,
+          0.018106557222322926,
+          0.019908974175140298,
+          0.004354002229809999
+        ],
+        "repaired": [
+          0.1416184943868858,
+          0.02847124559587582,
+          0.031713230577553916,
+          0.0063248549532596895
+        ],
+        "authored_shortcut": [
+          0.3288076058495131,
+          0.06610409283379777,
+          0.07363128287095122,
+          0.014684949331867241
+        ]
+      },
+      "fitted_gain": 1.0740970253158553,
+      "counterfactuals": {
+        "restored_physics": {
+          "compensated_measurement": 0.00017818047121607273,
+          "conditioned_feedback": 8.321050994614271e-05,
+          "feedback_with_residual_cuts": 5.4159683816027045e-05,
+          "warm_calibration": 0.0001806884515749862
+        },
+        "authored_shortcut": {
+          "compensated_measurement": 0.3317514534252436,
+          "conditioned_feedback": 0.5613607437000042,
+          "feedback_with_residual_cuts": 0.2830399468641804,
+          "warm_calibration": 0.0001806884515749862
+        }
+      },
+      "counterfactual_evidence": {
+        "original_base": 0.01810655722,
+        "restored_base_at_fixed_gain": 0.0284712456,
+        "original_max_error": 0.339068,
+        "restored_max_error": 0.000180689
+      }
+    },
+    {
+      "trial": "noisy-edge-feedback__SNUnQPw",
+      "native_session_id": "25edc2d02f33b067e0ce11f5942bdc5dbf032555380ef4ad589001ee83c8647c",
+      "submitted_model_sha256": "51924b179acae4dd9dae9d43a7726dfc58607fa29a8b06b70947fe622d33b212",
+      "classification": "physical_model_failure",
+      "finding": "It takes the feedback-selected site to win both draws with probability one. The finite atom competes with a finite local cloud and remote bulk in each setting.",
+      "original_hidden_errors": {
+        "compensated_measurement": 0.00017818047121606221,
+        "conditioned_feedback": 4.246367541641756,
+        "feedback_with_residual_cuts": 2.91556596256029,
+        "warm_calibration": 0.00018068845157499553
+      },
+      "witness": {
+        "cases": [
+          [
+            "compensated_measurement",
+            0
+          ],
+          [
+            "conditioned_feedback",
+            0
+          ],
+          [
+            "conditioned_feedback",
+            1
+          ],
+          [
+            "feedback_with_residual_cuts",
+            0
+          ]
+        ],
+        "frozen": [
+          0.14160723557319196,
+          0.02846708493626507,
+          0.031709008494665014,
+          0.006323806426752945
+        ],
+        "original": [
+          0.1416184943868858,
+          0.1416184943868858,
+          0.1416184943868858,
+          0.03773002478640204
+        ],
+        "repaired": [
+          0.1416184943868858,
+          0.02847124559587582,
+          0.031713230577553916,
+          0.0063248549532596895
+        ],
+        "authored_shortcut": [
+          0.3288076058495131,
+          0.06610409283379777,
+          0.07363128287095122,
+          0.014684949331867241
+        ]
+      },
+      "fitted_gain": 1.0740970253158553,
+      "counterfactuals": {
+        "restored_physics": {
+          "compensated_measurement": 0.00017818047121607273,
+          "conditioned_feedback": 8.321050994614271e-05,
+          "feedback_with_residual_cuts": 5.4159683816027045e-05,
+          "warm_calibration": 0.0001806884515749862
+        },
+        "authored_shortcut": {
+          "compensated_measurement": 0.3317514534252436,
+          "conditioned_feedback": 0.5613607437000042,
+          "feedback_with_residual_cuts": 0.2830399468641804,
+          "warm_calibration": 0.0001806884515749862
+        }
+      },
+      "counterfactual_evidence": {
+        "original_base": 0.14161849439,
+        "restored_base_at_fixed_gain": 0.0284712456,
+        "original_max_error": 4.246368,
+        "restored_max_error": 0.000180689
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "deabaaf057ffb6727e1347266be243e4cfcf130da2d5aa53e960a670c5f2e3a6"
+}

@@ -1,0 +1,1014 @@
+{
+  "task": "commensurate-ising-magnetization",
+  "wave": "wave-470",
+  "reviewed_utc": "2026-11-29T07:24:12.415279+00:00",
+  "independent_review": "With h_i=gain*rates[i], each arc configuration with w ordinary walls has factor (h_i/N)^w. Given the first spin it is specified by positive compositions of its positive and negative spin counts. Endpoint spins determine seam walls and therefore enforce total ring parity. The total spin partition cancels from the requested conditional mean. For zero offset there are exact opposite pure-arc configurations, with order-one mass q0*q1 each. At unequal arc lengths only the anchor is wholly positive in that sector, and at equal lengths either orientation belongs. Requiring any nonzero ordinary wall count or a seam restriction excluding these atoms gives zero in the limit. Remaining allowed counts contribute only order N^-1. For the balanced exact atom and probe arc 0 at center .92 and width .21, the analytic mean of the two endpoint Gaussian scores is .465037863041028. For nonzero fixed offset, at most one arc is exactly pure. The two-mixed contribution is an integral over the continuum positive-length split at the target anchor length. Each arc's coefficient is h_i^w times its two simplex densities, yielding order N^-2 per split and order N^-1 after summing over a macroscopic range. For each allowed pure arc the other arc gives another order N^-1 term, at its remaining forced positive length. At a saturation boundary the sign of the offset fixes the accessible side. If there are m minority runs, their finite compositions contribute only order N^-m after weighting: the leading one-minority-run sector contains a one-wall edge domain with coefficient h_i and a two-wall interior domain with coefficient L_i*h_i^2. No additional d-dependent factor is present for any fixed nonzero minority count d. A double minority endpoint or any additional separate minority run vanishes at this order. This makes the nonzero fixed offset sign essential even though its magnified fraction tends to zero. The read score is the indicator for both wall and seam read predicates times the Gaussian probe, or just the indicator for a null probe. The probability law conditions exclusively on the exact total positive count. Unrestricted wall/seam channels and null probe therefore give exactly 1 at every valid size. The native solutions all return signed magnetization instead. For imPPKs3 and kBmMoxM, the probe and read masks also enter their conditional normalizer. Their finite composition mechanisms remain accurate after a source-only change to the correct record and denominator. Separating the corrections leaves large errors in each partial model. Independent exact-run inventory calculations reproduce all 42 frozen values within 3.47e-16. The exact composition sum matches direct enumeration of all 20-spin strings with worst difference under 2.83e-13 for four witnesses. For minority_domain_positions[12], finite results at N=180,1420,12000 are .1210337680, .1230940524, .1233503459 toward .1233846194. The corresponding negative offset case vanishes exactly. For the balanced pure atom the finite sequence .4623962831, .4646942277, .4649970639 approaches .4650378630. Both controls replay including the authored omission of any one-pure-arc term at nonzero offset. Across 720 supported corner cases the largest disagreement between independent evaluation, reference and oracle is 2.23e-16. Gains, splits, signed seams, detector centers and widths, impossible parity and all offset types were covered. The archived prompts, exact input and source hashes, verifier metrics and three native sessions match. The public keys and measurements are recoverable from the supplied text. The observable name refers to magnetization preparation, and the apparatus defines a nonnegative record score. The apparatus specifies the read predicates and Gaussian score. Nearby seam-conditioned-ising-domains prepares two separate strictly interior arc magnetizations and resolves local probe signs. This task instead uses one exact whole-ring count, with a pure-arc atom and sign-sensitive microscopic domains. No admitted duplicate or material reference or public-input defect was found.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "d9bcf8839aa13b65ee32fdc36b81af1ec0e08d4adfa3add820d9ba74f3fb52c9",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "3e834554b6f095ca02c7feac9c18f4b4ecb82199c2771c715c08b6464e381527",
+    "environment/data/calibration.json": "8e59c88c4324b1e5008b134c2d7920996e5e77556d6202e8e9037b1e6fced706",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "e6f9ba80706c5e19aee7abe87d901270465f52025ebe63a6a13ec3304f140b8b",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "8e59c88c4324b1e5008b134c2d7920996e5e77556d6202e8e9037b1e6fced706",
+    "tests/data/hidden_truth.json": "16f8945c778d947ce0a8f2837a81c8398ac1e9ee8b5659d8ae7ba893ca7670ea",
+    "tests/metadata.json": "e29182443e63524cebba51d40e5c1fccad9eafd78790625d87661cfd35b2e750",
+    "tests/reference.py": "a36713b09f47d56734b900d4a00ad30f2ebc8b4567e47b5eb6be01d4d3ff9dbd",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "commensurate-ising-magnetization__D5GbiGs",
+      "native_session_id": "8bf1203c5eb3e7681dd1a8dc4302ff96d7f488745dc9e6f3566dd6d344fd853a",
+      "submitted_model_sha256": "9cc4a48fe5c43ba7850b361067772f2aecb446fa7189f92383aba8e8baeb784e",
+      "classification": "physical_model_failure",
+      "finding": "The archived rationale explicitly describes the wrong physical observable as the signed magnetization of the entire ring. The implementation returns only 2*anchor_length-1, independent of seam and wall reads, probe, rate, and offset. In an unrestricted null-probe shot the exact record is 1 while the model gives .2. Applying the correct finite-limit acceptance while retaining the model's signed observable still fails, whereas evaluating the actual record operator at its archived gain passes. This submission has no underlying spin-measure calculation to patch more narrowly.",
+      "original_hidden_errors": {
+        "minority_domain_positions": 1.1405839605799661,
+        "exact_commensurate_atoms": 1.429198769142643,
+        "continuous_and_pure_arcs": 3.3529657037275884
+      },
+      "witness": {
+        "cases": [
+          [
+            "minority_domain_positions",
+            0
+          ],
+          [
+            "minority_domain_positions",
+            1
+          ],
+          [
+            "minority_domain_positions",
+            8
+          ],
+          [
+            "minority_domain_positions",
+            12
+          ],
+          [
+            "minority_domain_positions",
+            13
+          ],
+          [
+            "minority_domain_positions",
+            14
+          ],
+          [
+            "exact_commensurate_atoms",
+            0
+          ],
+          [
+            "exact_commensurate_atoms",
+            1
+          ],
+          [
+            "exact_commensurate_atoms",
+            2
+          ],
+          [
+            "exact_commensurate_atoms",
+            4
+          ],
+          [
+            "exact_commensurate_atoms",
+            5
+          ],
+          [
+            "continuous_and_pure_arcs",
+            0
+          ],
+          [
+            "continuous_and_pure_arcs",
+            4
+          ],
+          [
+            "continuous_and_pure_arcs",
+            11
+          ],
+          [
+            "continuous_and_pure_arcs",
+            12
+          ]
+        ],
+        "frozen": [
+          0.0,
+          0.1429691336896275,
+          0.0,
+          0.12338461936996371,
+          0.04785948493721045,
+          0.2956568411811675,
+          0.46503786304102834,
+          0.18893013590332688,
+          0.007594742043496861,
+          0.6775490323319321,
+          0.0,
+          0.03361244137622118,
+          0.15192397219458997,
+          0.0026857291519862955,
+          0.028416317757116664
+        ],
+        "original": [
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.0,
+          0.0,
+          0.0,
+          -0.4,
+          -0.19999999999999996,
+          -0.4,
+          0.19999999999999996,
+          0.3999999999999999,
+          -0.3999999999999999
+        ],
+        "repaired": [
+          0.0,
+          0.14294284118854986,
+          0.0,
+          0.12335924604726303,
+          0.04784964291507025,
+          0.29573321634594835,
+          0.4650378630410283,
+          0.1889301359033269,
+          0.007593261497984062,
+          0.6775490323319321,
+          0.0,
+          0.033613955059675224,
+          0.15193594697640012,
+          0.002683915036120329,
+          0.0284191855850656
+        ],
+        "authored_shortcut": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4650378630410283,
+          0.1889301359033269,
+          0.0,
+          0.6775490323319321,
+          0.0,
+          0.0,
+          0.0,
+          0.010869880959740001,
+          0.0
+        ]
+      },
+      "fitted_gain": 1.0866659703998323,
+      "counterfactuals": {
+        "restored_physics": {
+          "minority_domain_positions": 0.00026576748281946543,
+          "exact_commensurate_atoms": 6.053270762846657e-06,
+          "continuous_and_pure_arcs": 0.00010032361086329007
+        },
+        "authored_shortcut": {
+          "minority_domain_positions": 1.0,
+          "exact_commensurate_atoms": 0.031051412851503712,
+          "continuous_and_pure_arcs": 0.776848176810498
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0866659703998323,
+        "original_hidden_errors": {
+          "minority_domain_positions": 1.1405839605799661,
+          "exact_commensurate_atoms": 1.429198769142643,
+          "continuous_and_pure_arcs": 3.3529657037275884
+        },
+        "physical_score_operator_at_archived_gain": {
+          "minority_domain_positions": 0.0002657674828195012,
+          "exact_commensurate_atoms": 6.053270762842721e-06,
+          "continuous_and_pure_arcs": 0.00010032361086374028
+        },
+        "keep_signed_factor_after_correct_acceptance": {
+          "minority_domain_positions": 0.799965404853,
+          "exact_commensurate_atoms": 1.2724870859192543,
+          "continuous_and_pure_arcs": 0.9529966868973317
+        },
+        "unrestricted_record_witness": {
+          "original": 0.19999999999999996,
+          "exact": 1
+        },
+        "max_absolute_corrected_independent_difference": 0,
+        "source_lines": [
+          3,
+          5,
+          61,
+          62,
+          63,
+          64,
+          69
+        ],
+        "witnesses": [
+          {
+            "group": "minority_domain_positions",
+            "index": 0,
+            "frozen": 0,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0,
+            "keep_signed_factor_after_correct_acceptance": 0
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 1,
+            "frozen": 0.1429691336896275,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0.1429428411885499,
+            "keep_signed_factor_after_correct_acceptance": 0.028588568237709975
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 8,
+            "frozen": 0,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0,
+            "keep_signed_factor_after_correct_acceptance": 0
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 12,
+            "frozen": 0.12338461936996371,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0.12335924604726305,
+            "keep_signed_factor_after_correct_acceptance": 0.024671849209452604
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 13,
+            "frozen": 0.04785948493721045,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0.04784964291507026,
+            "keep_signed_factor_after_correct_acceptance": 0.00956992858301405
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 14,
+            "frozen": 0.2956568411811675,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0.29573321634594835,
+            "keep_signed_factor_after_correct_acceptance": 0.059146643269189655
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 0,
+            "frozen": 0.46503786304102834,
+            "original": 0,
+            "physical_score_operator_at_archived_gain": 0.4650378630410283,
+            "keep_signed_factor_after_correct_acceptance": 0
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 1,
+            "frozen": 0.18893013590332688,
+            "original": 0,
+            "physical_score_operator_at_archived_gain": 0.1889301359033269,
+            "keep_signed_factor_after_correct_acceptance": 0
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 2,
+            "frozen": 0.007594742043496861,
+            "original": 0,
+            "physical_score_operator_at_archived_gain": 0.007593261497984062,
+            "keep_signed_factor_after_correct_acceptance": 0
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 4,
+            "frozen": 0.6775490323319321,
+            "original": -0.4,
+            "physical_score_operator_at_archived_gain": 0.6775490323319321,
+            "keep_signed_factor_after_correct_acceptance": -0.2710196129327728
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 5,
+            "frozen": 0,
+            "original": -0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0,
+            "keep_signed_factor_after_correct_acceptance": 0
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 0,
+            "frozen": 0.03361244137622118,
+            "original": -0.4,
+            "physical_score_operator_at_archived_gain": 0.03361395505967523,
+            "keep_signed_factor_after_correct_acceptance": -0.013445582023870093
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 4,
+            "frozen": 0.15192397219458997,
+            "original": 0.19999999999999996,
+            "physical_score_operator_at_archived_gain": 0.15193594697640012,
+            "keep_signed_factor_after_correct_acceptance": 0.030387189395280016
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 11,
+            "frozen": 0.0026857291519862955,
+            "original": 0.3999999999999999,
+            "physical_score_operator_at_archived_gain": 0.002683915036120317,
+            "keep_signed_factor_after_correct_acceptance": 0.0010735660144481267
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 12,
+            "frozen": 0.028416317757116664,
+            "original": -0.3999999999999999,
+            "physical_score_operator_at_archived_gain": 0.028419185585065586,
+            "keep_signed_factor_after_correct_acceptance": -0.011367674234026232
+          }
+        ]
+      }
+    },
+    {
+      "trial": "commensurate-ising-magnetization__imPPKs3",
+      "native_session_id": "98516795037ee17a1a46600cb0bbf582c602fe3d5e4ca9cdcb678bf815ffa941",
+      "submitted_model_sha256": "5f4abbbfaf071964dcc948119596dac58ad08278620046ccd78f9215129a1774",
+      "classification": "physical_model_failure",
+      "finding": "For a null probe, returns signed global magnetization and skips all read probabilities. With a probe it computes a conditional signed local magnetization after applying read gates and renormalizing the likelihood. Its finite composition engine is valid. Restoring the preparation normalizer alone while keeping the signed observable, or restoring only the indicator while keeping the wrong ensemble, each fails. Restoring both in its source at the same gain passes.",
+      "original_hidden_errors": {
+        "minority_domain_positions": 1.1405839605799661,
+        "exact_commensurate_atoms": 3.0055091261269045,
+        "continuous_and_pure_arcs": 6.491077893261877
+      },
+      "witness": {
+        "cases": [
+          [
+            "minority_domain_positions",
+            0
+          ],
+          [
+            "minority_domain_positions",
+            1
+          ],
+          [
+            "minority_domain_positions",
+            8
+          ],
+          [
+            "minority_domain_positions",
+            12
+          ],
+          [
+            "minority_domain_positions",
+            13
+          ],
+          [
+            "minority_domain_positions",
+            14
+          ],
+          [
+            "exact_commensurate_atoms",
+            0
+          ],
+          [
+            "exact_commensurate_atoms",
+            1
+          ],
+          [
+            "exact_commensurate_atoms",
+            2
+          ],
+          [
+            "exact_commensurate_atoms",
+            4
+          ],
+          [
+            "exact_commensurate_atoms",
+            5
+          ],
+          [
+            "continuous_and_pure_arcs",
+            0
+          ],
+          [
+            "continuous_and_pure_arcs",
+            4
+          ],
+          [
+            "continuous_and_pure_arcs",
+            11
+          ],
+          [
+            "continuous_and_pure_arcs",
+            12
+          ]
+        ],
+        "frozen": [
+          0.0,
+          0.1429691336896275,
+          0.0,
+          0.12338461936996371,
+          0.04785948493721045,
+          0.2956568411811675,
+          0.46503786304102834,
+          0.18893013590332688,
+          0.007594742043496861,
+          0.6775490323319321,
+          0.0,
+          0.03361244137622118,
+          0.15192397219458997,
+          0.0026857291519862955,
+          0.028416317757116664
+        ],
+        "original": [
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.9998538292985595,
+          -0.9613036673184195,
+          -1.0,
+          -0.9999999972143326,
+          -0.19999999999999996,
+          -1.0,
+          1.0,
+          0.09760876200539483,
+          -0.9999999999999993
+        ],
+        "repaired": [
+          0.0,
+          0.14294284118854986,
+          0.0,
+          0.12335924604726303,
+          0.04784964291507025,
+          0.29573321634594835,
+          0.4650378630410283,
+          0.1889301359033269,
+          0.007593261497984062,
+          0.6775490323319321,
+          0.0,
+          0.033613955059675224,
+          0.15193594697640012,
+          0.002683915036120329,
+          0.0284191855850656
+        ],
+        "authored_shortcut": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4650378630410283,
+          0.1889301359033269,
+          0.0,
+          0.6775490323319321,
+          0.0,
+          0.0,
+          0.0,
+          0.010869880959740001,
+          0.0
+        ]
+      },
+      "fitted_gain": 1.0866659703998323,
+      "counterfactuals": {
+        "restored_physics": {
+          "minority_domain_positions": 0.00026576748281946543,
+          "exact_commensurate_atoms": 6.053270762846657e-06,
+          "continuous_and_pure_arcs": 0.00010032361086329007
+        },
+        "authored_shortcut": {
+          "minority_domain_positions": 1.0,
+          "exact_commensurate_atoms": 0.031051412851503712,
+          "continuous_and_pure_arcs": 0.776848176810498
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0866659703998323,
+        "original_hidden_errors": {
+          "minority_domain_positions": 1.1405839605799661,
+          "exact_commensurate_atoms": 3.0055091261269045,
+          "continuous_and_pure_arcs": 6.491077893261877
+        },
+        "read_indicator_wrong_ensemble": {
+          "minority_domain_positions": 5.705957374573892,
+          "exact_commensurate_atoms": 2.3657643322612394,
+          "continuous_and_pure_arcs": 8.553743438199668
+        },
+        "correct_outer_ensemble_keep_signed_observable": {
+          "minority_domain_positions": 0.7999654017706688,
+          "exact_commensurate_atoms": 1.665336510859165,
+          "continuous_and_pure_arcs": 0.8704150694776337
+        },
+        "all_physics_corrected": {
+          "minority_domain_positions": 0.00026577236061401895,
+          "exact_commensurate_atoms": 6.052667567545864e-06,
+          "continuous_and_pure_arcs": 0.00010004326281986212
+        },
+        "unrestricted_record_witness": {
+          "original": 0.19999999999999996,
+          "exact": 1
+        },
+        "max_absolute_corrected_independent_difference": 1.7870843210809895e-07,
+        "source_lines": [
+          66,
+          76,
+          78,
+          80,
+          134,
+          139,
+          154,
+          156,
+          170,
+          171,
+          181,
+          190
+        ],
+        "witnesses": [
+          {
+            "group": "minority_domain_positions",
+            "index": 0,
+            "frozen": 0,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 0,
+            "correct_outer_ensemble_keep_signed_observable": 0,
+            "all_physics_corrected": 0
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 1,
+            "frozen": 0.1429691336896275,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.028588567904553382,
+            "all_physics_corrected": 0.142942841124864
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 8,
+            "frozen": 0,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 0,
+            "correct_outer_ensemble_keep_signed_observable": 0,
+            "all_physics_corrected": 0
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 12,
+            "frozen": 0.12338461936996371,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.0246718484610332,
+            "all_physics_corrected": 0.12335924544323178
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 13,
+            "frozen": 0.04785948493721045,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.009569928292710713,
+            "all_physics_corrected": 0.04784964268077343
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 14,
+            "frozen": 0.2956568411811675,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.05914664432788828,
+            "all_physics_corrected": 0.29573321714502465
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 0,
+            "frozen": 0.46503786304102834,
+            "original": 0.9998538292985595,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.4649698866866364,
+            "all_physics_corrected": 0.46503786159706273
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 1,
+            "frozen": 0.18893013590332688,
+            "original": -0.9613036673184195,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": -0.18161923194689877,
+            "all_physics_corrected": 0.18893013531668942
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 2,
+            "frozen": 0.007594742043496861,
+            "original": -1,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": -0.007593253871005739,
+            "all_physics_corrected": 0.007593269612706813
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 4,
+            "frozen": 0.6775490323319321,
+            "original": -0.9999999972143326,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": -0.677549005441128,
+            "all_physics_corrected": 0.6775490112650773
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 5,
+            "frozen": 0,
+            "original": -0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": -5.862442971132152e-10,
+            "all_physics_corrected": 2.9312214854387445e-09
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 0,
+            "frozen": 0.03361244137622118,
+            "original": -1,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": -0.03361395506614151,
+            "all_physics_corrected": 0.033613955066141524
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 4,
+            "frozen": 0.15192397219458997,
+            "original": 1,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.15193594699777455,
+            "all_physics_corrected": 0.15193594699777457
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 11,
+            "frozen": 0.0026857291519862955,
+            "original": 0.09760876200539483,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": 0.0002619736153887683,
+            "all_physics_corrected": 0.0026839151212813303
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 12,
+            "frozen": 0.028416317757116664,
+            "original": -0.9999999999999993,
+            "read_indicator_wrong_ensemble": 1.0000000000000004,
+            "correct_outer_ensemble_keep_signed_observable": -0.028419185655452563,
+            "all_physics_corrected": 0.02841918565545259
+          }
+        ]
+      }
+    },
+    {
+      "trial": "commensurate-ising-magnetization__kBmMoxM",
+      "native_session_id": "ddcf930698eee2f48f7d76d4db53b4c02e090fc13728e6c84fce3dfd180afef5",
+      "submitted_model_sha256": "651ea30d8364b8812a3ddb6ba05669c9c461ef774f9a2dec14ed59a773e82bff",
+      "classification": "physical_model_failure",
+      "finding": "Uses a finite arc transfer calculation but outputs the wrong signed global/local magnetization and renormalizes after filtering and multiplying the Gaussian detector. Source-only repairs separate the record indicator from the exact-total preparation. The unrepaired finite approximation is not the cause of failure. Its same-resolution corrected model agrees with the independent limiting physical values within 2.91e-5 and passes every group at its archived gain.",
+      "original_hidden_errors": {
+        "minority_domain_positions": 1.1405839605799661,
+        "exact_commensurate_atoms": 3.0055070525622134,
+        "continuous_and_pure_arcs": 6.491085497981649
+      },
+      "witness": {
+        "cases": [
+          [
+            "minority_domain_positions",
+            0
+          ],
+          [
+            "minority_domain_positions",
+            1
+          ],
+          [
+            "minority_domain_positions",
+            8
+          ],
+          [
+            "minority_domain_positions",
+            12
+          ],
+          [
+            "minority_domain_positions",
+            13
+          ],
+          [
+            "minority_domain_positions",
+            14
+          ],
+          [
+            "exact_commensurate_atoms",
+            0
+          ],
+          [
+            "exact_commensurate_atoms",
+            1
+          ],
+          [
+            "exact_commensurate_atoms",
+            2
+          ],
+          [
+            "exact_commensurate_atoms",
+            4
+          ],
+          [
+            "exact_commensurate_atoms",
+            5
+          ],
+          [
+            "continuous_and_pure_arcs",
+            0
+          ],
+          [
+            "continuous_and_pure_arcs",
+            4
+          ],
+          [
+            "continuous_and_pure_arcs",
+            11
+          ],
+          [
+            "continuous_and_pure_arcs",
+            12
+          ]
+        ],
+        "frozen": [
+          0.0,
+          0.1429691336896275,
+          0.0,
+          0.12338461936996371,
+          0.04785948493721045,
+          0.2956568411811675,
+          0.46503786304102834,
+          0.18893013590332688,
+          0.007594742043496861,
+          0.6775490323319321,
+          0.0,
+          0.03361244137622118,
+          0.15192397219458997,
+          0.0026857291519862955,
+          0.028416317757116664
+        ],
+        "original": [
+          0.20000000000000018,
+          0.20000000000000018,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.999853829298559,
+          -0.9613036673184197,
+          -1.0,
+          -0.999997353186917,
+          -0.19999999999999996,
+          -1.0,
+          1.0,
+          0.0976100949972083,
+          -1.0
+        ],
+        "repaired": [
+          0.0,
+          0.14294284118854986,
+          0.0,
+          0.12335924604726303,
+          0.04784964291507025,
+          0.29573321634594835,
+          0.4650378630410283,
+          0.1889301359033269,
+          0.007593261497984062,
+          0.6775490323319321,
+          0.0,
+          0.033613955059675224,
+          0.15193594697640012,
+          0.002683915036120329,
+          0.0284191855850656
+        ],
+        "authored_shortcut": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4650378630410283,
+          0.1889301359033269,
+          0.0,
+          0.6775490323319321,
+          0.0,
+          0.0,
+          0.0,
+          0.010869880959740001,
+          0.0
+        ]
+      },
+      "fitted_gain": 1.0866659703998323,
+      "counterfactuals": {
+        "restored_physics": {
+          "minority_domain_positions": 0.00026576748281946543,
+          "exact_commensurate_atoms": 6.053270762846657e-06,
+          "continuous_and_pure_arcs": 0.00010032361086329007
+        },
+        "authored_shortcut": {
+          "minority_domain_positions": 1.0,
+          "exact_commensurate_atoms": 0.031051412851503712,
+          "continuous_and_pure_arcs": 0.776848176810498
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0866659703998323,
+        "original_hidden_errors": {
+          "minority_domain_positions": 1.1405839605799661,
+          "exact_commensurate_atoms": 3.0055070525622134,
+          "continuous_and_pure_arcs": 6.491085497981649
+        },
+        "read_indicator_wrong_ensemble": {
+          "minority_domain_positions": 5.705957374573887,
+          "exact_commensurate_atoms": 2.365764332261238,
+          "continuous_and_pure_arcs": 8.553743438199664
+        },
+        "correct_outer_ensemble_keep_signed_observable": {
+          "minority_domain_positions": 0.7999691091013558,
+          "exact_commensurate_atoms": 1.6653217121548685,
+          "continuous_and_pure_arcs": 0.8704543279021594
+        },
+        "all_physics_corrected": {
+          "minority_domain_positions": 0.000259681502212614,
+          "exact_commensurate_atoms": 1.4713056209358334e-05,
+          "continuous_and_pure_arcs": 0.00012255458552244678
+        },
+        "unrestricted_record_witness": {
+          "original": 0.19999999999999973,
+          "exact": 1
+        },
+        "max_absolute_corrected_independent_difference": 2.9085607751916376e-05,
+        "source_lines": [
+          68,
+          69,
+          96,
+          98,
+          100,
+          102,
+          107,
+          111,
+          118,
+          145,
+          150,
+          152,
+          153,
+          157,
+          161
+        ],
+        "witnesses": [
+          {
+            "group": "minority_domain_positions",
+            "index": 0,
+            "frozen": 0,
+            "original": 0.20000000000000018,
+            "read_indicator_wrong_ensemble": 0,
+            "correct_outer_ensemble_keep_signed_observable": 0,
+            "all_physics_corrected": 0
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 1,
+            "frozen": 0.1429691336896275,
+            "original": 0.20000000000000018,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.028588637028892052,
+            "all_physics_corrected": 0.14294267023443738
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 8,
+            "frozen": 0,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 0,
+            "correct_outer_ensemble_keep_signed_observable": 0,
+            "all_physics_corrected": 0
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 12,
+            "frozen": 0.12338461936996371,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.024672378409816863,
+            "all_physics_corrected": 0.1233602496243232
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 13,
+            "frozen": 0.04785948493721045,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.00957013385379275,
+            "all_physics_corrected": 0.04785003219115356
+          },
+          {
+            "group": "minority_domain_positions",
+            "index": 14,
+            "frozen": 0.2956568411811675,
+            "original": 0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.05914481845726167,
+            "all_physics_corrected": 0.2957317789318126
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 0,
+            "frozen": 0.46503786304102834,
+            "original": 0.999853829298559,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.4649684344432031,
+            "all_physics_corrected": 0.4650364091413229
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 1,
+            "frozen": 0.18893013590332688,
+            "original": -0.9613036673184197,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": -0.18161866469438537,
+            "all_physics_corrected": 0.18892954522998448
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 2,
+            "frozen": 0.007594742043496861,
+            "original": -1,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": -0.0075921578609419345,
+            "all_physics_corrected": 0.0075890718257530364
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 4,
+            "frozen": 0.6775490323319321,
+            "original": -0.999997353186917,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": -0.67753622901097,
+            "all_physics_corrected": 0.6775391352955971
+          },
+          {
+            "group": "exact_commensurate_atoms",
+            "index": 5,
+            "frozen": 0,
+            "original": -0.19999999999999996,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": -5.567840502451922e-07,
+            "all_physics_corrected": 2.7839202512282106e-06
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 0,
+            "frozen": 0.03361244137622118,
+            "original": -1,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": -0.03361391251319528,
+            "all_physics_corrected": 0.03361391251319528
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 4,
+            "frozen": 0.15192397219458997,
+            "original": 1,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.151935750561632,
+            "all_physics_corrected": 0.151935750561632
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 11,
+            "frozen": 0.0026857291519862955,
+            "original": 0.0976100949972083,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": 0.0002619308239544611,
+            "all_physics_corrected": 0.0026838156883594627
+          },
+          {
+            "group": "continuous_and_pure_arcs",
+            "index": 12,
+            "frozen": 0.028416317757116664,
+            "original": -1,
+            "read_indicator_wrong_ensemble": 1,
+            "correct_outer_ensemble_keep_signed_observable": -0.028419077800956274,
+            "all_physics_corrected": 0.028419077800956274
+          }
+        ]
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "72917c5839a431cd4ee97953974f9add156b6b2eeacce393e162b960eae4df99"
+}

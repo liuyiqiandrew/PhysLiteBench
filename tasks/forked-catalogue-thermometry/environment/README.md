@@ -1,0 +1,11 @@
+# Forked catalogue thermometry
+
+At size N there are floor(exp(N ratio*v_0)) hubs. Each hub has a left catalogue of floor(exp(N ratio*v_1)) modes and a right catalogue of floor(exp(N ratio*v_2)) modes. Hub vibrations and the two catalogues at each hub have independent centered Gaussian energies X_d of variance N gain² v_d, with d=0,1,2 respectively. Every full excitation consists of one hub and one mode from each of that hub's catalogues. Reuse the same energy each time its hub or mode occurs in a full excitation.
+
+Define a=gain*sqrt(2 ratio), c=sqrt(2 ratio)/gain, z_d=X_d+Na v_d and y_d=z_d/sqrt(N). Require exactly one hub with z_0 in windows[0]. At that hub require exactly one matching mode in each of the left and right windows for z_1,z_2. These three matching objects are tagged. A failed count ends the record.
+
+In each of two settings, assign a full excitation energy sum_d(z_d−fields[d]*y_d) at inverse temperature c+detune/sqrt(N), and draw once from the entire Gibbs ensemble. Independent draws reuse the same original disorder. In the setting, read specifies a restriction on the drawn excitation. Remote requires another hub. Local requires the tagged hub. Pair requires both tagged modes at the tagged hub. Left, right and untagged require the tagged hub with only the respective mode matched, or with neither matched, respectively. Any imposes no restriction.
+
+For fork_record return the limit of N^(3/2) times the joint probability of all counts and both readouts over original disorder and draws. Apply all criteria at finite N. The apparatus uses the actual gain. Inputs are variances=[v_0,v_1,v_2], ratio, windows, settings and observable. Variances are in [.46,1.27], ratio in [.32,.75], fields and detunes in [−1.04,1.04], and increasing window endpoints in [−1.56,1.56].
+
+For warm_energy use only variances, ratio, inverse_temperature in [.08,.34] and observable. Omit all readout controls. Return the limiting mean sum_d X_d per N for the full Gibbs ensemble. Fit gain in [.69,1.31]. Calibration rows give input, value and positive sigma. Implement Model.fit(records) storing self.gain and returning self, and Model.predict(experiments) returning one-dimensional NumPy predictions in input order including empty input.

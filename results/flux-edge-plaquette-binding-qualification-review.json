@@ -1,0 +1,955 @@
+{
+  "task": "flux-edge-plaquette-binding",
+  "wave": "wave-422",
+  "reviewed_utc": "2026-11-29T05:06:24.359219+00:00",
+  "independent_review": "Write u=Delta_01/delta and v=Delta_12/delta. The allowed bounds ensure that the narrow path and wide center can be placed on the same principal branch for all positive integer N. With W=widths[2]*exp((narrow-wide)*sqrt(N)), closure is exactly -(1+side)*W <= u+v+mismatch <= (1-side)*W. As W grows, side zero leaves the narrow rectangle and side plus or minus keeps the corresponding closed half-plane. After the pulse, u+v is the fixed alignment, so equality alignment=-mismatch is included and the remaining independent middle phase occupies a line interval with Lebesgue length. At the default exact closing drop its finite phase fraction divided by delta is 0.198943678865 for either signed edge from N=1. In the plus-side read, the exact alignment gives 0.258661701879 at true gain and moving the alignment from -0.38 to -0.379999999 closes that sector. A zero-length phase slice has no available middle label almost surely. With raw pins, a viable separation is O(delta) in a uniform offset and its contribution vanishes because the normalized read is bounded. The ordinary phase measure is delta^2 times the uniform area divided by (2*pi)^2. Projecting to any pair, including the nominally wide outer pair, costs one power of delta, because closure through the middle forces it onto the narrow scale. Ordinary Gaussian support is all x_i>=0, all x_i+x_j>=k, and x0+x1+x2>=2*k for k=narrow/c. For a positive-area phase region, the second-moment correction conditional on energy bins uses one shared phase at cost zero, a shared pair at cost delta, and a shared full triple at cost delta^2. Those overlaps yield relative variance tending to zero on strict feasible boxes. Violating any projected count cut makes that projected population empty with high probability. At N=1024 one illustrative bin has expected 34154.95 full tuples but only 4.48e-6 expected admissible outer pairs, while a separate bin has a 97.56 outer-pair mean and a 9.39e-5 full mean because its triple inequality fails. Normalized tilted Gaussian first moments control tails and the measure-zero boundary. One pinned outer phase forces both available labels separately into a narrow phase interval, so each must satisfy x_i>=k. Both aligned pins leave only one middle phase integral and its x_1>=k Gaussian mass. The both-tag penalty cancels one power of delta and leaves exp(-k*detune-c*offset). Each marked Boltzmann factor is exp(-c*t_i), and the independent fixed-energy windows supply an N-scaled exact-one density phi_0(0)*phi_2(0)*exp(c*(t0+t2)). Predicate bands restrict only read numerators. All four populations enter each denominator and both setting read probabilities multiply at the common marks before averaging. At N=16384 the two wholly positive mark windows yield scaled unfiltered count 0.141585947 toward limit 0.142469012. Independent phase convolution and Gaussian decomposition into zero through three subthreshold coordinates reproduce the deterministic oracle to 2.78e-16 and all 39 approximate frozen values to 2.64e-9. A fresh denser QMC pass through the frozen reference differs from deterministic integration by at most 8.13e-10. Both native controls replay, and the archived source and input hashes, prompts, metrics and native sessions match recorded provenance. Across 640 supported corner cases probability bounds, zero cases and partition additivity hold. The fixed-order oracle and high-order independent evaluation differ by at most 3.61e-4 on the localized scoring scale at corners, far below the 0.04 cutoff. Nearest admitted entries have shared marks with sparse Bernoulli bonds or discrete color equalities. The present loop has continuous phase geometry with a signed flux-edge half-plane and a singular line population at the closed cutoff. No material supported-domain or grading defect and no admitted duplicate were found.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "3edead24a0185fa722e549caab06645f1b03d54b5d501fe394c149d89478ea11",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "b606db9177f493bfc5573ed062082b3d18013b65301f6f90eb802a7cc9eb0f6e",
+    "environment/data/calibration.json": "7ba2d8220da58857ba549b4a21b389937825a5201a7e9a2edc6b16d4c2175e1e",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "a1d15c2b11125554982c582b9883fc05565f919f9aba3d064e6827581036d686",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "7ba2d8220da58857ba549b4a21b389937825a5201a7e9a2edc6b16d4c2175e1e",
+    "tests/data/hidden_truth.json": "39580330210f5f5e270d0f47c5fb0c95f19e601c9becfca7c3f150c433403101",
+    "tests/metadata.json": "24d4d6b10c0b65f0a73731c299da78bfb962360fd67f8bd0ab1d11a5387126d7",
+    "tests/reference.py": "d7ac0d13ec83926a4becef921419258ccd0a3d3895b6691c8beba100cea68230",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "flux-edge-plaquette-binding__Bm6qidc",
+      "native_session_id": "04eccc1fa124f820b32507f38c00b678fe78089edac228e1d8a4a0e9f01c4ed2",
+      "submitted_model_sha256": "1011d401e03f031b865733822f9b38f538e6f436215d6d53be938eced2b4eb38",
+      "classification": "physical_model_failure",
+      "finding": "The finite-energy marking quadrature, clipped phase volume, and closed aligned phase slice are correct. The solver assigns every unmarked site an independent x>=0 Gaussian mass. This misses all three projected pair cuts and the full count cut for ordinary plaquettes, and the x>=narrow/c threshold for each available label with a pinned phase. Source-level ordinary-only and tagged-only repairs both leave large hidden errors. Correcting both at the archived gain while preserving marking, phase, and offset code passes.",
+      "original_hidden_errors": {
+        "scaled_flux_edge_volume": 0.2572552208164054,
+        "fixed_closing_drop": 0.04139753632452784,
+        "ordinary_projection_and_single_pins": 0.13317025709978245,
+        "warm_single_catalogue": 0.0002287515646185362
+      },
+      "witness": {
+        "cases": [
+          [
+            "scaled_flux_edge_volume",
+            0
+          ],
+          [
+            "scaled_flux_edge_volume",
+            2
+          ],
+          [
+            "scaled_flux_edge_volume",
+            5
+          ],
+          [
+            "scaled_flux_edge_volume",
+            8
+          ],
+          [
+            "scaled_flux_edge_volume",
+            9
+          ],
+          [
+            "fixed_closing_drop",
+            2
+          ],
+          [
+            "fixed_closing_drop",
+            3
+          ],
+          [
+            "fixed_closing_drop",
+            8
+          ],
+          [
+            "fixed_closing_drop",
+            9
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            0
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            2
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            4
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            6
+          ]
+        ],
+        "frozen": [
+          0.004378135257909101,
+          0.010230897261142702,
+          0.012466152174185908,
+          0.01633790568294489,
+          0.008056941700754635,
+          0.22395516160017065,
+          0.1074984775680819,
+          0.25866170037848796,
+          0.1241576161816742,
+          0.020142847162457338,
+          0.02303686094485477,
+          0.020142847162457338,
+          0.0004710734260917077
+        ],
+        "original": [
+          0.0027779887163654543,
+          0.0064916489499509174,
+          0.00790994979285361,
+          0.01036663213048826,
+          0.005112243412918192,
+          0.21209395455653574,
+          0.10180509818713698,
+          0.25183116876664624,
+          0.12087896100799042,
+          0.016067233031069227,
+          0.018375684932723485,
+          0.016067233031069227,
+          0.0006096974900223455
+        ],
+        "repaired": [
+          0.004377127348387703,
+          0.010228541961876121,
+          0.01246328228718348,
+          0.01633414446276153,
+          0.008055086877233853,
+          0.22390236254457366,
+          0.10747313402139533,
+          0.2585989933166297,
+          0.12412751679198225,
+          0.020137918034594346,
+          0.023031223626940222,
+          0.020137918034594346,
+          0.0004708974443892597
+        ],
+        "authored_shortcut": [
+          0.012712548102830784,
+          0.012712548102830781,
+          0.01246328245375567,
+          0.012712548102830784,
+          0.01246328245375567,
+          0.20417038992173758,
+          0.09800178716243405,
+          0.20417038992173758,
+          0.09800178716243405,
+          0.021000403058893644,
+          0.021000403058893644,
+          0.0025503972498768313,
+          0.0025503972498768313
+        ]
+      },
+      "fitted_gain": 1.0721226038275822,
+      "counterfactuals": {
+        "restored_physics": {
+          "scaled_flux_edge_volume": 0.00016204140043310156,
+          "fixed_closing_drop": 0.0002392132202216868,
+          "ordinary_projection_and_single_pins": 0.00022504319860719633,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "authored_shortcut": {
+          "scaled_flux_edge_volume": 0.3168001178370937,
+          "fixed_closing_drop": 0.6097213234918362,
+          "ordinary_projection_and_single_pins": 0.4580753176615521,
+          "warm_single_catalogue": 0.00022875156461841422
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0721226038275822,
+        "source_lines": [
+          42,
+          71,
+          147,
+          165,
+          183,
+          184,
+          185,
+          189,
+          191
+        ],
+        "original_hidden_errors": {
+          "scaled_flux_edge_volume": 0.2572552208164054,
+          "fixed_closing_drop": 0.04139753632452784,
+          "ordinary_projection_and_single_pins": 0.13317025709978245,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "native_session_id": "01a22597-b4f4-70d1-812c-144bc91a14b6",
+        "submitted_model_sha256": "1011d401e03f031b865733822f9b38f538e6f436215d6d53be938eced2b4eb38",
+        "ordinary_cone_only": {
+          "scaled_flux_edge_volume": 0.42740561601777904,
+          "fixed_closing_drop": 0.01706132974805609,
+          "ordinary_projection_and_single_pins": 0.4111909528607655,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "tagged_cones_only": {
+          "scaled_flux_edge_volume": 0.14665558760276484,
+          "fixed_closing_drop": 0.10116995422887876,
+          "ordinary_projection_and_single_pins": 0.1277508056761731,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "all_physics_corrected": {
+          "scaled_flux_edge_volume": 0.0001620319953271827,
+          "fixed_closing_drop": 0.00023920478398540532,
+          "ordinary_projection_and_single_pins": 0.0002249601212894123,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "witnesses": [
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 0,
+            "frozen": 0.004378135257909101,
+            "original": 0.0027779887163654543,
+            "ordinary_cone_only": 0.0017196406464614908,
+            "tagged_cones_only": 0.0034659266327318025,
+            "all_physics_corrected": 0.0043771274068881505
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 2,
+            "frozen": 0.010230897261142702,
+            "original": 0.0064916489499509174,
+            "ordinary_cone_only": 0.004018484067674694,
+            "tagged_cones_only": 0.008099233396245513,
+            "all_physics_corrected": 0.01022854209858094
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 5,
+            "frozen": 0.012466152174185908,
+            "original": 0.00790994979285361,
+            "ordinary_cone_only": 0.004896445797323851,
+            "tagged_cones_only": 0.009868760621350241,
+            "all_physics_corrected": 0.012463282453755668
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 8,
+            "frozen": 0.01633790568294489,
+            "original": 0.01036663213048826,
+            "ordinary_cone_only": 0.006417190204366578,
+            "tagged_cones_only": 0.01293381293492114,
+            "all_physics_corrected": 0.016334144681067923
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 9,
+            "frozen": 0.008056941700754635,
+            "original": 0.005112243412918192,
+            "ordinary_cone_only": 0.0031645994512753146,
+            "tagged_cones_only": 0.006378233465621435,
+            "all_physics_corrected": 0.008055086984890351
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 2,
+            "frozen": 0.22395516160017065,
+            "original": 0.21209395455653574,
+            "ordinary_cone_only": 0.21898340747200712,
+            "tagged_cones_only": 0.19561669252636524,
+            "all_physics_corrected": 0.22390236507869354
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 3,
+            "frozen": 0.1074984775680819,
+            "original": 0.10180509818713698,
+            "ordinary_cone_only": 0.10511203558656358,
+            "tagged_cones_only": 0.0938960124126552,
+            "all_physics_corrected": 0.10747313523777302
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 8,
+            "frozen": 0.25866170037848796,
+            "original": 0.25183116876664624,
+            "ordinary_cone_only": 0.2560434925785541,
+            "tagged_cones_only": 0.24062682726364487,
+            "all_physics_corrected": 0.25859899481667314
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 9,
+            "frozen": 0.1241576161816742,
+            "original": 0.12087896100799042,
+            "ordinary_cone_only": 0.12290087643770592,
+            "tagged_cones_only": 0.11550087708654931,
+            "all_physics_corrected": 0.12412751751200318
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 0,
+            "frozen": 0.020142847162457338,
+            "original": 0.016067233031069227,
+            "ordinary_cone_only": 0.009375405245365126,
+            "tagged_cones_only": 0.017277554552704893,
+            "all_physics_corrected": 0.020137920141278232
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 2,
+            "frozen": 0.02303686094485477,
+            "original": 0.018375684932723485,
+            "ordinary_cone_only": 0.010722412040224692,
+            "tagged_cones_only": 0.019759898811109688,
+            "all_physics_corrected": 0.02303122603630091
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 4,
+            "frozen": 0.020142847162457338,
+            "original": 0.016067233031069227,
+            "ordinary_cone_only": 0.009375405245365126,
+            "tagged_cones_only": 0.017277554552704893,
+            "all_physics_corrected": 0.020137920141278232
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 6,
+            "frozen": 0.0004710734260917077,
+            "original": 0.0006096974900223455,
+            "ordinary_cone_only": 0.00029601635145026886,
+            "tagged_cones_only": 0.0008323157826092228,
+            "all_physics_corrected": 0.000470897495515903
+          }
+        ]
+      }
+    },
+    {
+      "trial": "flux-edge-plaquette-binding__a8gCueL",
+      "native_session_id": "5e55fb256315b79e73ff3b8c5582440f84e16f467f36f407a02d0d7ccaf99f7d",
+      "submitted_model_sha256": "84a23fa79967dd8bf664a9d48de39d7835103f60ba58c679207fe519dd8d3c10",
+      "classification": "physical_model_failure",
+      "finding": "This solver uses the same independent positive-coordinate ordinary and single-pin supports. It also gives the middle catalogue unit Gibbs mass in the both-marked sector, although its phase must lie in a narrow interval. This deletes the entire tilted Gaussian tail for the remaining unmarked site from both numerator and denominator. Correcting just ordinary and one-pin support restores the phase-volume group yet leaves 0.217915 closing-group RMS. The middle-mass-only source edit also fails because the other supports remain incorrect. Restoring both causal physical effects at the archived gain passes.",
+      "original_hidden_errors": {
+        "scaled_flux_edge_volume": 0.2572552208164044,
+        "fixed_closing_drop": 0.14244930790794916,
+        "ordinary_projection_and_single_pins": 0.13333635387647103,
+        "warm_single_catalogue": 0.0002287515646185362
+      },
+      "witness": {
+        "cases": [
+          [
+            "scaled_flux_edge_volume",
+            0
+          ],
+          [
+            "scaled_flux_edge_volume",
+            2
+          ],
+          [
+            "scaled_flux_edge_volume",
+            5
+          ],
+          [
+            "scaled_flux_edge_volume",
+            8
+          ],
+          [
+            "scaled_flux_edge_volume",
+            9
+          ],
+          [
+            "fixed_closing_drop",
+            2
+          ],
+          [
+            "fixed_closing_drop",
+            3
+          ],
+          [
+            "fixed_closing_drop",
+            8
+          ],
+          [
+            "fixed_closing_drop",
+            9
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            0
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            2
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            4
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            6
+          ]
+        ],
+        "frozen": [
+          0.004378135257909101,
+          0.010230897261142702,
+          0.012466152174185908,
+          0.01633790568294489,
+          0.008056941700754635,
+          0.22395516160017065,
+          0.1074984775680819,
+          0.25866170037848796,
+          0.1241576161816742,
+          0.020142847162457338,
+          0.02303686094485477,
+          0.020142847162457338,
+          0.0004710734260917077
+        ],
+        "original": [
+          0.0027779887163654686,
+          0.006491648949950935,
+          0.007909949792853635,
+          0.010366632130488277,
+          0.005112243412918211,
+          0.2653725504579415,
+          0.127378824219812,
+          0.2807311901701801,
+          0.13475097128168628,
+          0.01606723303106926,
+          0.01837568493272354,
+          0.01606723303106926,
+          6.474421315594224e-05
+        ],
+        "repaired": [
+          0.004377127348387703,
+          0.010228541961876121,
+          0.01246328228718348,
+          0.01633414446276153,
+          0.008055086877233853,
+          0.22390236254457366,
+          0.10747313402139533,
+          0.2585989933166297,
+          0.12412751679198225,
+          0.020137918034594346,
+          0.023031223626940222,
+          0.020137918034594346,
+          0.0004708974443892597
+        ],
+        "authored_shortcut": [
+          0.012712548102830784,
+          0.012712548102830781,
+          0.01246328245375567,
+          0.012712548102830784,
+          0.01246328245375567,
+          0.20417038992173758,
+          0.09800178716243405,
+          0.20417038992173758,
+          0.09800178716243405,
+          0.021000403058893644,
+          0.021000403058893644,
+          0.0025503972498768313,
+          0.0025503972498768313
+        ]
+      },
+      "fitted_gain": 1.0721226038275822,
+      "counterfactuals": {
+        "restored_physics": {
+          "scaled_flux_edge_volume": 0.00016204140043310156,
+          "fixed_closing_drop": 0.0002392132202216868,
+          "ordinary_projection_and_single_pins": 0.00022504319860719633,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "authored_shortcut": {
+          "scaled_flux_edge_volume": 0.3168001178370937,
+          "fixed_closing_drop": 0.6097213234918362,
+          "ordinary_projection_and_single_pins": 0.4580753176615521,
+          "warm_single_catalogue": 0.00022875156461841422
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0721226038275822,
+        "source_lines": [
+          86,
+          93,
+          114,
+          120,
+          137,
+          141,
+          143,
+          151
+        ],
+        "original_hidden_errors": {
+          "scaled_flux_edge_volume": 0.2572552208164044,
+          "fixed_closing_drop": 0.14244930790794916,
+          "ordinary_projection_and_single_pins": 0.13333635387647103,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "native_session_id": "01a225a4-de7f-7f82-9b52-85bfe2b17b6c",
+        "submitted_model_sha256": "84a23fa79967dd8bf664a9d48de39d7835103f60ba58c679207fe519dd8d3c10",
+        "both_middle_mass_only": {
+          "scaled_flux_edge_volume": 0.2572552208164044,
+          "fixed_closing_drop": 0.4320071032379697,
+          "ordinary_projection_and_single_pins": 0.17167232363492918,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "ordinary_and_single_pin_cones_only": {
+          "scaled_flux_edge_volume": 0.00016203199532771056,
+          "fixed_closing_drop": 0.21791468589405877,
+          "ordinary_projection_and_single_pins": 0.01799787727560156,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "all_physics_corrected": {
+          "scaled_flux_edge_volume": 0.00016203199532771056,
+          "fixed_closing_drop": 0.00023920478398598295,
+          "ordinary_projection_and_single_pins": 0.0002249601212902529,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "witnesses": [
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 0,
+            "frozen": 0.004378135257909101,
+            "original": 0.0027779887163654686,
+            "both_middle_mass_only": 0.0027779887163654686,
+            "ordinary_and_single_pin_cones_only": 0.004377127406888141,
+            "all_physics_corrected": 0.004377127406888141
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 2,
+            "frozen": 0.010230897261142702,
+            "original": 0.006491648949950935,
+            "both_middle_mass_only": 0.006491648949950935,
+            "ordinary_and_single_pin_cones_only": 0.010228542098580928,
+            "all_physics_corrected": 0.010228542098580928
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 5,
+            "frozen": 0.012466152174185908,
+            "original": 0.007909949792853635,
+            "both_middle_mass_only": 0.007909949792853635,
+            "ordinary_and_single_pin_cones_only": 0.012463282453755664,
+            "all_physics_corrected": 0.012463282453755664
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 8,
+            "frozen": 0.01633790568294489,
+            "original": 0.010366632130488277,
+            "both_middle_mass_only": 0.010366632130488274,
+            "ordinary_and_single_pin_cones_only": 0.016334144681067923,
+            "all_physics_corrected": 0.016334144681067923
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 9,
+            "frozen": 0.008056941700754635,
+            "original": 0.005112243412918211,
+            "both_middle_mass_only": 0.005112243412918211,
+            "ordinary_and_single_pin_cones_only": 0.008055086984890358,
+            "all_physics_corrected": 0.008055086984890358
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 2,
+            "frozen": 0.22395516160017065,
+            "original": 0.2653725504579415,
+            "both_middle_mass_only": 0.10975813194533461,
+            "ordinary_and_single_pin_cones_only": 0.28784097292618144,
+            "all_physics_corrected": 0.22390236507869357
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 3,
+            "frozen": 0.1074984775680819,
+            "original": 0.127378824219812,
+            "both_middle_mass_only": 0.0526839033337607,
+            "ordinary_and_single_pin_cones_only": 0.13816366700456706,
+            "all_physics_corrected": 0.10747313523777287
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 8,
+            "frozen": 0.25866170037848796,
+            "original": 0.2807311901701801,
+            "both_middle_mass_only": 0.16994980823482445,
+            "ordinary_and_single_pin_cones_only": 0.29099617668322436,
+            "all_physics_corrected": 0.25859899481667303
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 9,
+            "frozen": 0.1241576161816742,
+            "original": 0.13475097128168628,
+            "both_middle_mass_only": 0.08157590795271559,
+            "ordinary_and_single_pin_cones_only": 0.13967816480794767,
+            "all_physics_corrected": 0.12412751751200307
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 0,
+            "frozen": 0.020142847162457338,
+            "original": 0.01606723303106926,
+            "both_middle_mass_only": 0.016067233031069255,
+            "ordinary_and_single_pin_cones_only": 0.02013792014127822,
+            "all_physics_corrected": 0.02013792014127822
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 2,
+            "frozen": 0.02303686094485477,
+            "original": 0.01837568493272354,
+            "both_middle_mass_only": 0.018375684932723537,
+            "ordinary_and_single_pin_cones_only": 0.023031226036300867,
+            "all_physics_corrected": 0.023031226036300867
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 4,
+            "frozen": 0.020142847162457338,
+            "original": 0.01606723303106926,
+            "both_middle_mass_only": 0.016067233031069255,
+            "ordinary_and_single_pin_cones_only": 0.02013792014127822,
+            "all_physics_corrected": 0.02013792014127822
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 6,
+            "frozen": 0.0004710734260917077,
+            "original": 6.474421315594224e-05,
+            "both_middle_mass_only": 0.0042755085092247855,
+            "ordinary_and_single_pin_cones_only": 2.731972652572981e-06,
+            "all_physics_corrected": 0.0004708974955159019
+          }
+        ]
+      }
+    },
+    {
+      "trial": "flux-edge-plaquette-binding__kV5fH8B",
+      "native_session_id": "3dabc915908ec3997f98e750ebeefc01e11260dfc93e483905ed30a6e49b96de",
+      "submitted_model_sha256": "028a06352f1186ba184b8c5ddcde804a3529b7478a28fecfebba9e8aefb2af37",
+      "classification": "physical_model_failure",
+      "finding": "This solver uses unrestricted tilted Gaussian integrals for all sectors. It admits negative macroscopic shifted energies and compatible states below the projected count thresholds. Restoring individual nonnegative support in the source reproduces the Bm6qidc baseline and still fails. Restoring either only the ordinary cone or only the tagged thresholds also fails. The full support correction at the archived gain passes without changing the phase-volume computation.",
+      "original_hidden_errors": {
+        "scaled_flux_edge_volume": 0.12548534043691653,
+        "fixed_closing_drop": 0.2512435210609635,
+        "ordinary_projection_and_single_pins": 0.5720266606992017,
+        "warm_single_catalogue": 0.0002287515646185362
+      },
+      "witness": {
+        "cases": [
+          [
+            "scaled_flux_edge_volume",
+            0
+          ],
+          [
+            "scaled_flux_edge_volume",
+            2
+          ],
+          [
+            "scaled_flux_edge_volume",
+            5
+          ],
+          [
+            "scaled_flux_edge_volume",
+            8
+          ],
+          [
+            "scaled_flux_edge_volume",
+            9
+          ],
+          [
+            "fixed_closing_drop",
+            2
+          ],
+          [
+            "fixed_closing_drop",
+            3
+          ],
+          [
+            "fixed_closing_drop",
+            8
+          ],
+          [
+            "fixed_closing_drop",
+            9
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            0
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            2
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            4
+          ],
+          [
+            "ordinary_projection_and_single_pins",
+            6
+          ]
+        ],
+        "frozen": [
+          0.004378135257909101,
+          0.010230897261142702,
+          0.012466152174185908,
+          0.01633790568294489,
+          0.008056941700754635,
+          0.22395516160017065,
+          0.1074984775680819,
+          0.25866170037848796,
+          0.1241576161816742,
+          0.020142847162457338,
+          0.02303686094485477,
+          0.020142847162457338,
+          0.0004710734260917077
+        ],
+        "original": [
+          0.003597607139267482,
+          0.00840694653307202,
+          0.010243703179345087,
+          0.013425205632800006,
+          0.006620560872561949,
+          0.1549897734461307,
+          0.07439509125414275,
+          0.21127147945634167,
+          0.10141031013904395,
+          0.03018167536547452,
+          0.03451801291393813,
+          0.03018167536547452,
+          0.004545819861217152
+        ],
+        "repaired": [
+          0.004377127348387703,
+          0.010228541961876121,
+          0.01246328228718348,
+          0.01633414446276153,
+          0.008055086877233853,
+          0.22390236254457366,
+          0.10747313402139533,
+          0.2585989933166297,
+          0.12412751679198225,
+          0.020137918034594346,
+          0.023031223626940222,
+          0.020137918034594346,
+          0.0004708974443892597
+        ],
+        "authored_shortcut": [
+          0.012712548102830784,
+          0.012712548102830781,
+          0.01246328245375567,
+          0.012712548102830784,
+          0.01246328245375567,
+          0.20417038992173758,
+          0.09800178716243405,
+          0.20417038992173758,
+          0.09800178716243405,
+          0.021000403058893644,
+          0.021000403058893644,
+          0.0025503972498768313,
+          0.0025503972498768313
+        ]
+      },
+      "fitted_gain": 1.0721226038275822,
+      "counterfactuals": {
+        "restored_physics": {
+          "scaled_flux_edge_volume": 0.00016204140043310156,
+          "fixed_closing_drop": 0.0002392132202216868,
+          "ordinary_projection_and_single_pins": 0.00022504319860719633,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "authored_shortcut": {
+          "scaled_flux_edge_volume": 0.3168001178370937,
+          "fixed_closing_drop": 0.6097213234918362,
+          "ordinary_projection_and_single_pins": 0.4580753176615521,
+          "warm_single_catalogue": 0.00022875156461841422
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0721226038275822,
+        "source_lines": [
+          40,
+          42,
+          44,
+          108,
+          135,
+          137,
+          144,
+          173,
+          182
+        ],
+        "original_hidden_errors": {
+          "scaled_flux_edge_volume": 0.12548534043691653,
+          "fixed_closing_drop": 0.2512435210609635,
+          "ordinary_projection_and_single_pins": 0.5720266606992017,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "native_session_id": "01a2259e-563d-7f40-b1e7-0f9f74f92826",
+        "submitted_model_sha256": "028a06352f1186ba184b8c5ddcde804a3529b7478a28fecfebba9e8aefb2af37",
+        "single_catalogue_support_only": {
+          "scaled_flux_edge_volume": 0.25725522081640506,
+          "fixed_closing_drop": 0.041397536324527945,
+          "ordinary_projection_and_single_pins": 0.13317025709978209,
+          "warm_single_catalogue": 0.0002287515646185362
+        },
+        "ordinary_cone_only": {
+          "scaled_flux_edge_volume": 0.6735428194317415,
+          "fixed_closing_drop": 0.13981064062248114,
+          "ordinary_projection_and_single_pins": 0.8025257316869646,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "tagged_cones_only": {
+          "scaled_flux_edge_volume": 0.6578392910525939,
+          "fixed_closing_drop": 0.7845781944404395,
+          "ordinary_projection_and_single_pins": 0.8065011256194266,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "all_physics_corrected": {
+          "scaled_flux_edge_volume": 0.00016203199532771056,
+          "fixed_closing_drop": 0.00023920478398598295,
+          "ordinary_projection_and_single_pins": 0.0002249601212902529,
+          "warm_single_catalogue": 0.00022875156461841422
+        },
+        "witnesses": [
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 0,
+            "frozen": 0.004378135257909101,
+            "original": 0.003597607139267482,
+            "single_catalogue_support_only": 0.0027779887163654495,
+            "ordinary_cone_only": 0.0001886489972418337,
+            "tagged_cones_only": 0.0002863261077244945,
+            "all_physics_corrected": 0.004377127406888141
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 2,
+            "frozen": 0.010230897261142702,
+            "original": 0.00840694653307202,
+            "single_catalogue_support_only": 0.006491648949950925,
+            "ordinary_cone_only": 0.0004408380270372343,
+            "tagged_cones_only": 0.0006690914781630559,
+            "all_physics_corrected": 0.010228542098580928
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 5,
+            "frozen": 0.012466152174185908,
+            "original": 0.010243703179345087,
+            "single_catalogue_support_only": 0.007909949792853619,
+            "ordinary_cone_only": 0.0005371526845535187,
+            "tagged_cones_only": 0.0008152751388591334,
+            "all_physics_corrected": 0.012463282453755664
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 8,
+            "frozen": 0.01633790568294489,
+            "original": 0.013425205632800006,
+            "single_catalogue_support_only": 0.010366632130488265,
+            "ordinary_cone_only": 0.0007039822533009586,
+            "tagged_cones_only": 0.0010684843356807622,
+            "all_physics_corrected": 0.016334144681067923
+          },
+          {
+            "group": "scaled_flux_edge_volume",
+            "index": 9,
+            "frozen": 0.008056941700754635,
+            "original": 0.006620560872561949,
+            "single_catalogue_support_only": 0.005112243412918194,
+            "ordinary_cone_only": 0.0003471646907065105,
+            "tagged_cones_only": 0.0005269167399917156,
+            "all_physics_corrected": 0.008055086984890358
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 2,
+            "frozen": 0.22395516160017065,
+            "original": 0.1549897734461307,
+            "single_catalogue_support_only": 0.21209395455653557,
+            "ordinary_cone_only": 0.18460663511656883,
+            "tagged_cones_only": 0.035995146717506595,
+            "all_physics_corrected": 0.22390236507869357
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 3,
+            "frozen": 0.1074984775680819,
+            "original": 0.07439509125414275,
+            "single_catalogue_support_only": 0.10180509818713697,
+            "ordinary_cone_only": 0.08861118485595303,
+            "tagged_cones_only": 0.017277670424403167,
+            "all_physics_corrected": 0.10747313523777287
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 8,
+            "frozen": 0.25866170037848796,
+            "original": 0.21127147945634167,
+            "single_catalogue_support_only": 0.2518311687666464,
+            "ordinary_cone_only": 0.23409847802556258,
+            "tagged_cones_only": 0.07053856042957517,
+            "all_physics_corrected": 0.25859899481667303
+          },
+          {
+            "group": "fixed_closing_drop",
+            "index": 9,
+            "frozen": 0.1241576161816742,
+            "original": 0.10141031013904395,
+            "single_catalogue_support_only": 0.12087896100799037,
+            "ordinary_cone_only": 0.11236726945226999,
+            "tagged_cones_only": 0.033858509006196066,
+            "all_physics_corrected": 0.12412751751200307
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 0,
+            "frozen": 0.020142847162457338,
+            "original": 0.03018167536547452,
+            "single_catalogue_support_only": 0.01606723303106924,
+            "ordinary_cone_only": 0.001139511203837958,
+            "tagged_cones_only": 0.0015978823553335986,
+            "all_physics_corrected": 0.02013792014127822
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 2,
+            "frozen": 0.02303686094485477,
+            "original": 0.03451801291393813,
+            "single_catalogue_support_only": 0.01837568493272348,
+            "ordinary_cone_only": 0.001303229922572506,
+            "tagged_cones_only": 0.0018274573266218663,
+            "all_physics_corrected": 0.023031226036300867
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 4,
+            "frozen": 0.020142847162457338,
+            "original": 0.03018167536547452,
+            "single_catalogue_support_only": 0.01606723303106924,
+            "ordinary_cone_only": 0.001139511203837958,
+            "tagged_cones_only": 0.0015978823553335986,
+            "all_physics_corrected": 0.02013792014127822
+          },
+          {
+            "group": "ordinary_projection_and_single_pins",
+            "index": 6,
+            "frozen": 0.0004710734260917077,
+            "original": 0.004545819861217152,
+            "single_catalogue_support_only": 0.0006096974900223469,
+            "ordinary_cone_only": 9.400902262556407e-05,
+            "tagged_cones_only": 0.0011250282165806197,
+            "all_physics_corrected": 0.0004708974955159019
+          }
+        ]
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "0b1d8dad6950981042324aa55d818c83b1f056df987e23c8e1bee7c1247c6114"
+}

@@ -1,0 +1,755 @@
+{
+  "task": "four-draw-family-recapture",
+  "wave": "wave-484",
+  "reviewed_utc": "2026-11-29T08:14:27.032453+00:00",
+  "independent_review": "The given logarithmic Gaussian centering yields a limiting Poisson energy intensity e^(c*u)/(gain*sqrt(2*pi*variance)) at each bank. The finite Gaussian intensity is uniformly bounded by that expression. At beta=2c and the given bank offset, the limiting jumps have rho_i(J)=ell_i*J^(-3/2), with ell_i=exp(-c*offset_i)/(4*sqrt(pi*base_ratio*variance_i)) and A_i=pi*ell_i^2. The bank total density is f_i(t)=sqrt(A_i/pi)*t^(-3/2)*exp(-A_i/t). Large and small jumps can be truncated using the uniform half-stable tail and small-jump expectation bounds. At the parent level the bare family index is a. For q between a and .5, the bound on child moments of order q controls discarded parents of weight at most epsilon by O(epsilon^(q-a)). This justifies marked Gibbs convergence, with atomless total gates, for the documented regime. Replacing each bare parent jump w by w*(T0+T1) tilts its independent bank-process mark by T^a/E[T^a]. The effective jumps retain index a with independent marks. Campbell integration of the normalized parent squared weights gives 1-a. Choosing the parent by two coincident global parent draws leaves the same mark law, while contributing that factor to the overall expected score. At fixed bank totals the family weight tilt is constant, so bank internal recurrence probabilities come from the two independent conditional Poisson processes. Single-jump Palm insertion gives E[sum_j(J_j/t)^k|t]=(sqrt(z)/sqrt(pi))*integral_0^infty x^(k-3/2)*(1+x)^(1-k)*exp(-z*x)dx for z=A_i/t. Double insertion for ordered distinct labels gives D(z)=(z/8)*integral_0^infty x^2*(1+x)^(-5/2)*exp(-z*x)dx. Substituting v=sqrt(z*x) gives positive half-normal moments H_2,H_4 with powers 1,3 of v^2/(v^2+z), and D with power 5/2 multiplied by sqrt(pi*z)/8. I derived two moment recurrences by integration by parts and checked them against the positive integrals at z=1e-15 through 72, including the second, fourth and distinct kernels. Both preparation reads use bare bank fractions, each later draw uses its own uniform bank shifts and normalization. Same-site pairs within a bank use H_2, all-four uses H_4, and two ordered different sites in the same bank use D; distinct pairs in different banks use the product H_2(z0)*H_2(z1) at the shared realized masses. The share probe and total gate apply to the same sample and do not change any draw normalization. For independent integration use the physical share P and q=1-P, alpha=A0*P+A1*q. The selected share density is proportional to P^(-.5-a)*q^(-.5-a)*alpha^(a-1), and radial variable rho=alpha/(P*q*T) is independently Gamma(1-a) before gating, with z0=rho*A0*P/alpha and z1=rho*A1*q/alpha. Power compensation on each endpoint retains the smaller share directly through floating-point rounding, and square-root radial Gaussian quadrature handles both ungated and truncated gamma integrals. The oracle's alternate angular chart based on z1/(z0+z1) and the reference's physical-share endpoint-transformed chart agree on the tested domain. Independent reproduction max absolute across 39 frozen predictions is 5.684e-7, with 8.18e-11 refinement and max normalized hidden RMS 1.089e-6. Exact unrestricted targets are [1-a,.5,.5,1.875/((2-a)*(3-a)),.25*(.5-a)/((2-a)*(3-a))] in documented pattern order, and the independent solver agrees at a=.14,.27,.36. The unrestricted total gate is an exact Gamma(.5-a) interval after mapping (sqrt(A0)+sqrt(A1))^2/T, and also agrees. The 552 supported tests included minimum-width and maximal mass bands, share centers 0 and 1, highly tilted banks, both exact zero and positive cross-bank alternatives, and bank reversal with the sensor center reflected. Worst refined checked reference error 3.931e-8 absolute, 1.562e-6 normalized. Its witness is result .0251664639435883 for gain 1.31, ratio .49, a=.14, offsets [-.41,.41], variances [1.21,.59,1.21], prepare_reads [1,1], opposite shifts [.53,-.53] and [-.53,.53], reads -1 and 1, all_four, total [.23,31] and probe {center:1,width:.19}. Worst oracle test at gain .69, ratio .70, same a, offsets and variances, prepare_reads [0,0], later reads [0,1] at the same opposite shifts, pattern first_pair and no detector or band, gives independent .105219308856558 and oracle .105201596128818 (1.772e-5 absolute, .000168342 normalized). These represent documented quadrature precision within tolerance and provide no reference exclusion. The public instructions and material define the preparation reads, two settings with masks and shifts, all pattern predicates and every filter shape, including strictly positive sensor widths and total band widths. The warm range sentence can be read as applying .089\u2013.33 to variance, whereas cal-row variances span .598\u20131.204. The rows expose the correct API and the same subcritical linear-in-variance warm formula applies throughout. No public ambiguity interfered with the reviewed failures. The nearest staged selected-family-total-recapture had a single original family selection and a hard share cutoff and was excluded. This revision concerns two original same-family draws and genuinely conditional fourth and ordered distinct moments with a smooth share sensor. The closest admitted sequential-tag-calorimeter instead uses successive size-biased deletions and second moments in one catalogue. All frozen, validated and archived source and prompt hashes match, with distinct native sessions and model hashes and three completed unhinted Luna High zero rewards without Harbor exception. Both control replays match, with maxima .0000597343 and .535480080. Original gate met with three predominantly physical submission failures.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "a7fb7305e621d03ff853476f48ad09ac8fbaa158932b21ee3ae62faf8b0fe2fa",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "f69ee8a9bdebcbbbb436afbad4f8346f0139d0133f3103920addf5b4c1ff9d92",
+    "environment/data/calibration.json": "06db0c967e93c325e17e43b900bb73a7765a360c96c9e40bc473c3ac6706b6c5",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "5a1b5beb007baaa5abae4647be6108184e816c7b306af9e8d62ab755771ab21a",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "06db0c967e93c325e17e43b900bb73a7765a360c96c9e40bc473c3ac6706b6c5",
+    "tests/data/hidden_truth.json": "53f16809d7fcc84a5a7ccdc896e377b7ea8a1854b33b89c9f1745ebd61803c4a",
+    "tests/metadata.json": "175083d56fe3384af56d5a8787716b528273d28fc042a4312144c632208e29f3",
+    "tests/reference.py": "d4e373e01053fad69f4ad8515696426ddb8f44304d2ecd63dd37e2ba6ba5dc95",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "four-draw-family-recapture__G3tnwg4",
+      "native_session_id": "ee474341ce642a636f93723f4196063e9188dbbf32970edfa8d3319f755ab6fd",
+      "submitted_model_sha256": "43a0f9a3489506f21ad079e19f4ad9e2b85e4f83a138f43b4a92ad58043277ca",
+      "classification": "physical_model_failure",
+      "finding": "Predominantly physical. The selected T^a tilt, 1-a parent repeat, conditional gamma-band law and bank probabilities are right. model.py:68\u2013100 applies bare PD(1/2,0) second, fourth and ordered-distinct moments inside a selected and mass-filtered family. The archived public trajectory explicitly describes that modeling assumption. I replaced only those conditional moment integrands, preserving the original bank marginal, probe model, share quadrature and calibrated gain. The measured difference between bare and conditioned moments accounts for all material hidden failures.",
+      "original_hidden_errors": {
+        "hierarchical_repeat_orders": 0.3281100721025057,
+        "bank_selection_and_removal": 0.27636537160498004,
+        "calorimeter_quartic_readouts": 0.5354805133778842
+      },
+      "witness": {
+        "cases": [
+          [
+            "hierarchical_repeat_orders",
+            0
+          ],
+          [
+            "hierarchical_repeat_orders",
+            1
+          ],
+          [
+            "hierarchical_repeat_orders",
+            4
+          ],
+          [
+            "hierarchical_repeat_orders",
+            13
+          ],
+          [
+            "bank_selection_and_removal",
+            2
+          ],
+          [
+            "bank_selection_and_removal",
+            3
+          ],
+          [
+            "bank_selection_and_removal",
+            6
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            2
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            3
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            4
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            5
+          ]
+        ],
+        "frozen": [
+          0.8400000000000054,
+          0.5000005683776988,
+          0.016266087119559295,
+          0.4326379671342789,
+          0.00015136848805210527,
+          0.0,
+          0.0023413217692713614,
+          0.014285954284289233,
+          0.0002470060933572782,
+          0.18212705260035275,
+          0.004974526450754946
+        ],
+        "original": [
+          0.8399999999972219,
+          0.3379772115955291,
+          0.018669944811206488,
+          0.16145740598133265,
+          0.00025881759316452834,
+          0.0,
+          0.0023425738820711307,
+          0.005740241765421684,
+          0.0003826827843614455,
+          0.08381213803685798,
+          0.006467511934136173
+        ],
+        "repaired": [
+          0.8400000000000054,
+          0.5000005683803215,
+          0.016266087119052634,
+          0.4326379671359723,
+          0.00015143723915706688,
+          0.0,
+          0.0023425738820672523,
+          0.01428778077960191,
+          0.00024705601333182984,
+          0.18212469165146578,
+          0.004974731904112165
+        ],
+        "authored_shortcut": [
+          0.8400010794553289,
+          0.3379776459186413,
+          0.018669968803306836,
+          0.16145741564166194,
+          0.00025881759316588533,
+          0.0,
+          0.0023425738820678204,
+          0.005740241765223948,
+          0.000382682784348263,
+          0.08381221907389767,
+          0.006467518187685173
+        ]
+      },
+      "fitted_gain": 1.0922624718206904,
+      "counterfactuals": {
+        "restored_physics": {
+          "hierarchical_repeat_orders": 3.907294873767753e-12,
+          "bank_selection_and_removal": 3.829074804002594e-05,
+          "calorimeter_quartic_readouts": 3.957701981901571e-05
+        },
+        "authored_shortcut": {
+          "hierarchical_repeat_orders": 0.32810987711767736,
+          "bank_selection_and_removal": 0.2763653716109995,
+          "calorimeter_quartic_readouts": 0.5354800796363509
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0922624718206904,
+        "original_hidden_errors": {
+          "hierarchical_repeat_orders": 0.3281100721025057,
+          "bank_selection_and_removal": 0.27636537160498004,
+          "calorimeter_quartic_readouts": 0.5354805133778842
+        },
+        "source_only_repairs_at_original_gain": {
+          "conditioned_site_moments": {
+            "hierarchical_repeat_orders": 7.07082744746194e-07,
+            "bank_selection_and_removal": 3.8286299046402644e-05,
+            "calorimeter_quartic_readouts": 3.9939275588055345e-05
+          }
+        },
+        "native_session_id": "01a2264c-4035-7661-b832-85547a4a0e28",
+        "submitted_model_sha256": "43a0f9a3489506f21ad079e19f4ad9e2b85e4f83a138f43b4a92ad58043277ca",
+        "witnesses": [
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 0,
+            "frozen": 0.8400000000000054,
+            "original": 0.8399999999972219,
+            "conditioned_site_moments": 0.8399999999972623
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 1,
+            "frozen": 0.5000005683776988,
+            "original": 0.3379772115955291,
+            "conditioned_site_moments": 0.49999999999934547
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 4,
+            "frozen": 0.016266087119559295,
+            "original": 0.018669944811206488,
+            "conditioned_site_moments": 0.016266074709125257
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 13,
+            "frozen": 0.4326379671342789,
+            "original": 0.16145740598133265,
+            "conditioned_site_moments": 0.43263762844478393
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 2,
+            "frozen": 0.00015136848805210527,
+            "original": 0.00025881759316452834,
+            "conditioned_site_moments": 0.0001514372391427768
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 3,
+            "frozen": 0,
+            "original": 0,
+            "conditioned_site_moments": 0
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 6,
+            "frozen": 0.0023413217692713614,
+            "original": 0.0023425738820711307,
+            "conditioned_site_moments": 0.0023425738820711307
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 2,
+            "frozen": 0.014285954284289233,
+            "original": 0.005740241765421684,
+            "conditioned_site_moments": 0.014287780766675862
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 3,
+            "frozen": 0.0002470060933572782,
+            "original": 0.0003826827843614455,
+            "conditioned_site_moments": 0.00024705601396915456
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 4,
+            "frozen": 0.18212705260035275,
+            "original": 0.08381213803685798,
+            "conditioned_site_moments": 0.1821244902373912
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 5,
+            "frozen": 0.004974526450754946,
+            "original": 0.006467511934136173,
+            "conditioned_site_moments": 0.004974725396411328
+          }
+        ]
+      }
+    },
+    {
+      "trial": "four-draw-family-recapture__NjmdehB",
+      "native_session_id": "d7c98f2c1650e5dcf4e5085405eb49566eaf408b0ee99c4e9a5ac7e3cf481efa",
+      "submitted_model_sha256": "352a5b01406b65c7ecce515af82545a9ee8608726c98c0d7c7c8f41fbefdc377",
+      "classification": "physical_model_failure",
+      "finding": "Predominantly physical. The archived model uses unchanged bare PD(1/2,0) collision factors at lines 94\u2013109 and assigns 1/24 instead of the ordered bare distinct-pair value 1/48. In addition line 144 uses d/(4*p*(1-p)) even though the supplied squared scale in d is e^(-2c*offset)/(r*v)=16*A. The physical reciprocal scale is d/(16*p*(1-p)). Correcting just that scale restores the pure any-pattern mass-gate witness. Correcting the bare ordered pair coefficient next leaves the shared missing mass-conditioned moment failure. Replacing the conditional integrands passes at the raw gain with the submitted Jacobi-angle rule, bank probabilities and preparation law.",
+      "original_hidden_errors": {
+        "hierarchical_repeat_orders": 0.3283746391889683,
+        "bank_selection_and_removal": 0.2965908638962349,
+        "calorimeter_quartic_readouts": 0.5434816134398567
+      },
+      "witness": {
+        "cases": [
+          [
+            "hierarchical_repeat_orders",
+            0
+          ],
+          [
+            "hierarchical_repeat_orders",
+            1
+          ],
+          [
+            "hierarchical_repeat_orders",
+            4
+          ],
+          [
+            "hierarchical_repeat_orders",
+            13
+          ],
+          [
+            "bank_selection_and_removal",
+            2
+          ],
+          [
+            "bank_selection_and_removal",
+            3
+          ],
+          [
+            "bank_selection_and_removal",
+            6
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            2
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            3
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            4
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            5
+          ]
+        ],
+        "frozen": [
+          0.8400000000000054,
+          0.5000005683776988,
+          0.016266087119559295,
+          0.4326379671342789,
+          0.00015136848805210527,
+          0.0,
+          0.0023413217692713614,
+          0.014285954284289233,
+          0.0002470060933572782,
+          0.18212705260035275,
+          0.004974526450754946
+        ],
+        "original": [
+          0.84,
+          0.33797721159629024,
+          0.029950495304072077,
+          0.16145740600965766,
+          6.0495465736509474e-05,
+          0.0,
+          0.0005136820366303661,
+          0.004322726640817207,
+          0.0005763635521089609,
+          0.08381213803525625,
+          0.012054987803250955
+        ],
+        "repaired": [
+          0.8400000000000054,
+          0.5000005683803215,
+          0.016266087119052634,
+          0.4326379671359723,
+          0.00015143723915706688,
+          0.0,
+          0.0023425738820672523,
+          0.01428778077960191,
+          0.00024705601333182984,
+          0.18212469165146578,
+          0.004974731904112165
+        ],
+        "authored_shortcut": [
+          0.8400010794553289,
+          0.3379776459186413,
+          0.018669968803306836,
+          0.16145741564166194,
+          0.00025881759316588533,
+          0.0,
+          0.0023425738820678204,
+          0.005740241765223948,
+          0.000382682784348263,
+          0.08381221907389767,
+          0.006467518187685173
+        ]
+      },
+      "fitted_gain": 1.0922624718206904,
+      "counterfactuals": {
+        "restored_physics": {
+          "hierarchical_repeat_orders": 3.907294873767753e-12,
+          "bank_selection_and_removal": 3.829074804002594e-05,
+          "calorimeter_quartic_readouts": 3.957701981901571e-05
+        },
+        "authored_shortcut": {
+          "hierarchical_repeat_orders": 0.32810987711767736,
+          "bank_selection_and_removal": 0.2763653716109995,
+          "calorimeter_quartic_readouts": 0.5354800796363509
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0922624718206904,
+        "original_hidden_errors": {
+          "hierarchical_repeat_orders": 0.3283746391889683,
+          "bank_selection_and_removal": 0.2965908638962349,
+          "calorimeter_quartic_readouts": 0.5434816134398567
+        },
+        "source_only_repairs_at_original_gain": {
+          "physical_mass_scale_only": {
+            "hierarchical_repeat_orders": 0.3283746391889683,
+            "bank_selection_and_removal": 0.2764620301902929,
+            "calorimeter_quartic_readouts": 0.5367914129310172
+          },
+          "scale_and_bare_distinct_only": {
+            "hierarchical_repeat_orders": 0.3281100720953828,
+            "bank_selection_and_removal": 0.27636954540853537,
+            "calorimeter_quartic_readouts": 0.5354805132904925
+          },
+          "scale_and_conditioned_site_moments": {
+            "hierarchical_repeat_orders": 0.000211494917744222,
+            "bank_selection_and_removal": 3.6604067569739216e-05,
+            "calorimeter_quartic_readouts": 0.00029131196879578203
+          }
+        },
+        "native_session_id": "01a22646-04be-7733-a709-78cca9f99e8a",
+        "submitted_model_sha256": "352a5b01406b65c7ecce515af82545a9ee8608726c98c0d7c7c8f41fbefdc377",
+        "witnesses": [
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 0,
+            "frozen": 0.8400000000000054,
+            "original": 0.84,
+            "physical_mass_scale_only": 0.84,
+            "scale_and_bare_distinct_only": 0.84,
+            "scale_and_conditioned_site_moments": 0.840000000000022
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 1,
+            "frozen": 0.5000005683776988,
+            "original": 0.33797721159629024,
+            "physical_mass_scale_only": 0.33797721159629024,
+            "scale_and_bare_distinct_only": 0.33797721159629024,
+            "scale_and_conditioned_site_moments": 0.4999721400871018
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 4,
+            "frozen": 0.016266087119559295,
+            "original": 0.029950495304072077,
+            "physical_mass_scale_only": 0.029950495304072077,
+            "scale_and_bare_distinct_only": 0.018669944811189058,
+            "scale_and_conditioned_site_moments": 0.016269556969535852
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 13,
+            "frozen": 0.4326379671342789,
+            "original": 0.16145740600965766,
+            "physical_mass_scale_only": 0.16145740600965766,
+            "scale_and_bare_distinct_only": 0.16145740600965766,
+            "scale_and_conditioned_site_moments": 0.4323642283392427
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 2,
+            "frozen": 0.00015136848805210527,
+            "original": 6.0495465736509474e-05,
+            "physical_mass_scale_only": 0.0002588175931637521,
+            "scale_and_bare_distinct_only": 0.0002588175931637521,
+            "scale_and_conditioned_site_moments": 0.00015143723915038415
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 3,
+            "frozen": 0,
+            "original": 0,
+            "physical_mass_scale_only": 0,
+            "scale_and_bare_distinct_only": 0,
+            "scale_and_conditioned_site_moments": 0
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 6,
+            "frozen": 0.0023413217692713614,
+            "original": 0.0005136820366303661,
+            "physical_mass_scale_only": 0.0023425738820485142,
+            "scale_and_bare_distinct_only": 0.0023425738820485142,
+            "scale_and_conditioned_site_moments": 0.0023425738820485142
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 2,
+            "frozen": 0.014285954284289233,
+            "original": 0.004322726640817207,
+            "physical_mass_scale_only": 0.005740241971091757,
+            "scale_and_bare_distinct_only": 0.005740241971091757,
+            "scale_and_conditioned_site_moments": 0.014287781292488791
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 3,
+            "frozen": 0.0002470060933572782,
+            "original": 0.0005763635521089609,
+            "physical_mass_scale_only": 0.0007653655961455675,
+            "scale_and_bare_distinct_only": 0.00038268279807278377,
+            "scale_and_conditioned_site_moments": 0.0002470560221059588
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 4,
+            "frozen": 0.18212705260035275,
+            "original": 0.08381213803525625,
+            "physical_mass_scale_only": 0.08381213803525625,
+            "scale_and_bare_distinct_only": 0.08381213803525625,
+            "scale_and_conditioned_site_moments": 0.18207369808143883
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 5,
+            "frozen": 0.004974526450754946,
+            "original": 0.012054987803250955,
+            "physical_mass_scale_only": 0.012054987803250955,
+            "scale_and_bare_distinct_only": 0.006467511934233873,
+            "scale_and_conditioned_site_moments": 0.004978111321975299
+          }
+        ]
+      }
+    },
+    {
+      "trial": "four-draw-family-recapture__ys9jZ5H",
+      "native_session_id": "a773db7c23c157634185edc16939ef9a7c1c3a4fd8fb13c5c20d5632aefc2b8a",
+      "submitted_model_sha256": "1130055374490fc279b46c87647773be4bacb4b2034ca16de106c080a5c2fa65",
+      "classification": "physical_model_failure",
+      "finding": "Predominantly physical. The archive uses the bare Lamperti ratio law at model.py:74\u201383, multiplies an independent marginal T^a-tilted total-band scalar at lines 127\u2013130 and 206\u2013208, and leaves fixed bare PD moments at lines 149\u2013197. The bank totals are independent only before family selection, and the selected total and share must be integrated together. Restoring only the selected share law does not fix the pure gate witness. Restoring the joint share and mass law next leaves the same large moment shortcut as the completed control. Adding the conditional site kernel passes while preserving its original bank settings, probe, preparation masks, parent same-family factor and fitted gain.",
+      "original_hidden_errors": {
+        "hierarchical_repeat_orders": 0.38347511258941874,
+        "bank_selection_and_removal": 0.2862532608959397,
+        "calorimeter_quartic_readouts": 0.6180029831265699
+      },
+      "witness": {
+        "cases": [
+          [
+            "hierarchical_repeat_orders",
+            0
+          ],
+          [
+            "hierarchical_repeat_orders",
+            1
+          ],
+          [
+            "hierarchical_repeat_orders",
+            4
+          ],
+          [
+            "hierarchical_repeat_orders",
+            13
+          ],
+          [
+            "bank_selection_and_removal",
+            2
+          ],
+          [
+            "bank_selection_and_removal",
+            3
+          ],
+          [
+            "bank_selection_and_removal",
+            6
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            2
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            3
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            4
+          ],
+          [
+            "calorimeter_quartic_readouts",
+            5
+          ]
+        ],
+        "frozen": [
+          0.8400000000000054,
+          0.5000005683776988,
+          0.016266087119559295,
+          0.4326379671342789,
+          0.00015136848805210527,
+          0.0,
+          0.0023413217692713614,
+          0.014285954284289233,
+          0.0002470060933572782,
+          0.18212705260035275,
+          0.004974526450754946
+        ],
+        "original": [
+          0.8400000000000007,
+          0.3186777319711145,
+          0.019226874928634174,
+          0.11261930360266312,
+          0.0001655980969659469,
+          0.0,
+          0.0015336047003194377,
+          0.0035154358385375752,
+          0.00023436238923583812,
+          0.06864118723911321,
+          0.0057703327309294545
+        ],
+        "repaired": [
+          0.8400000000000054,
+          0.5000005683803215,
+          0.016266087119052634,
+          0.4326379671359723,
+          0.0001514372391570669,
+          0.0,
+          0.0023425738820672536,
+          0.014287780779601914,
+          0.00024705601333182994,
+          0.18212469165146578,
+          0.004974731904112165
+        ],
+        "authored_shortcut": [
+          0.8400010794553288,
+          0.33797764591864127,
+          0.01866996880330684,
+          0.16145741564166197,
+          0.00025881759316588533,
+          0.0,
+          0.0023425738820678213,
+          0.0057402417652239485,
+          0.00038268278434826306,
+          0.08381221907389767,
+          0.006467518187685174
+        ]
+      },
+      "fitted_gain": 1.0922624718206906,
+      "counterfactuals": {
+        "restored_physics": {
+          "hierarchical_repeat_orders": 3.907294873767753e-12,
+          "bank_selection_and_removal": 3.829074804001822e-05,
+          "calorimeter_quartic_readouts": 3.95770198190923e-05
+        },
+        "authored_shortcut": {
+          "hierarchical_repeat_orders": 0.32810987711767736,
+          "bank_selection_and_removal": 0.27636537161099944,
+          "calorimeter_quartic_readouts": 0.5354800796363509
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0922624718206906,
+        "original_hidden_errors": {
+          "hierarchical_repeat_orders": 0.38347511258941874,
+          "bank_selection_and_removal": 0.2862532608959397,
+          "calorimeter_quartic_readouts": 0.6180029831265699
+        },
+        "source_only_repairs_at_original_gain": {
+          "selected_share_law_only": {
+            "hierarchical_repeat_orders": 0.32811007209511067,
+            "bank_selection_and_removal": 0.2692192954822214,
+            "calorimeter_quartic_readouts": 0.5340328344558347
+          },
+          "selected_joint_mass_gate_only": {
+            "hierarchical_repeat_orders": 0.32811007209511345,
+            "bank_selection_and_removal": 0.2763653715971346,
+            "calorimeter_quartic_readouts": 0.535480513377899
+          },
+          "joint_masses_and_conditioned_site_moments": {
+            "hierarchical_repeat_orders": 7.069158861396606e-07,
+            "bank_selection_and_removal": 3.8286306811127644e-05,
+            "calorimeter_quartic_readouts": 3.99392368603213e-05
+          }
+        },
+        "native_session_id": "01a22652-40d5-73e2-bc94-97274e9b7363",
+        "submitted_model_sha256": "1130055374490fc279b46c87647773be4bacb4b2034ca16de106c080a5c2fa65",
+        "witnesses": [
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 0,
+            "frozen": 0.8400000000000054,
+            "original": 0.8400000000000007,
+            "selected_share_law_only": 0.8400000000000014,
+            "selected_joint_mass_gate_only": 0.8400000000000235,
+            "joint_masses_and_conditioned_site_moments": 0.8400000000000235
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 1,
+            "frozen": 0.5000005683776988,
+            "original": 0.3186777319711145,
+            "selected_share_law_only": 0.33797721159566274,
+            "selected_joint_mass_gate_only": 0.33797721159567135,
+            "joint_masses_and_conditioned_site_moments": 0.5000000000489613
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 4,
+            "frozen": 0.016266087119559295,
+            "original": 0.019226874928634174,
+            "selected_share_law_only": 0.018669944811198127,
+            "selected_joint_mass_gate_only": 0.018669944811198613,
+            "joint_masses_and_conditioned_site_moments": 0.016266074703006683
+          },
+          {
+            "group": "hierarchical_repeat_orders",
+            "index": 13,
+            "frozen": 0.4326379671342789,
+            "original": 0.11261930360266312,
+            "selected_share_law_only": 0.16145740600800998,
+            "selected_joint_mass_gate_only": 0.161457406008004,
+            "joint_masses_and_conditioned_site_moments": 0.43263762895195185
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 2,
+            "frozen": 0.00015136848805210527,
+            "original": 0.0001655980969659469,
+            "selected_share_law_only": 9.719583448277557e-05,
+            "selected_joint_mass_gate_only": 0.0002588175931658977,
+            "joint_masses_and_conditioned_site_moments": 0.00015143723915163993
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 3,
+            "frozen": 0,
+            "original": 0,
+            "selected_share_law_only": 0,
+            "selected_joint_mass_gate_only": 0,
+            "joint_masses_and_conditioned_site_moments": 0
+          },
+          {
+            "group": "bank_selection_and_removal",
+            "index": 6,
+            "frozen": 0.0023413217692713614,
+            "original": 0.0015336047003194377,
+            "selected_share_law_only": 0.0009208235330508751,
+            "selected_joint_mass_gate_only": 0.0023425738820679336,
+            "joint_masses_and_conditioned_site_moments": 0.0023425738820679336
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 2,
+            "frozen": 0.014285954284289233,
+            "original": 0.0035154358385375752,
+            "selected_share_law_only": 0.006257126773090758,
+            "selected_joint_mass_gate_only": 0.005740241765399358,
+            "joint_masses_and_conditioned_site_moments": 0.014287780766618218
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 3,
+            "frozen": 0.0002470060933572782,
+            "original": 0.00023436238923583812,
+            "selected_share_law_only": 0.00041714178487271684,
+            "selected_joint_mass_gate_only": 0.0003826827843599568,
+            "joint_masses_and_conditioned_site_moments": 0.00024705601396841806
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 4,
+            "frozen": 0.18212705260035275,
+            "original": 0.06864118723911321,
+            "selected_share_law_only": 0.083812138036863,
+            "selected_joint_mass_gate_only": 0.0838121380368631,
+            "joint_masses_and_conditioned_site_moments": 0.1821244902562733
+          },
+          {
+            "group": "calorimeter_quartic_readouts",
+            "index": 5,
+            "frozen": 0.004974526450754946,
+            "original": 0.0057703327309294545,
+            "selected_share_law_only": 0.006467511934319001,
+            "selected_joint_mass_gate_only": 0.00646751193431901,
+            "joint_masses_and_conditioned_site_moments": 0.0049747253954257244
+          }
+        ]
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "2ccaa6e4cfcbf9cdb2c37c9def621a1a7d46281a289e4fb291c83e43f4f16ad5"
+}

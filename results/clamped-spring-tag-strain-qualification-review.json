@@ -1,0 +1,629 @@
+{
+  "task": "clamped-spring-tag-strain",
+  "wave": "wave-494",
+  "reviewed_utc": "2026-11-29T08:33:09.404556+00:00",
+  "independent_review": "For finite spring compliances, aggregate the untagged extensions into a zero-rest Gaussian with variance temperature times their unchanged total S. The two tagged compliances a,b after the multipliers and the untagged S jointly have independent pre-clamp Gaussian extensions with means rest[0],rest[1],0 and variances temperature times a,b,S. Conditioning their sum at the imposed clamp yields each tagged mean rest_i plus r'_i/(a+b+S) times clamp minus combined rest. The covariance is temperature times diag(a,b)-temperature*(a,b)^T*(a,b)/(a+b+S), with a negative off-diagonal term. The positive matrix decomposition uses three rank-one terms proportional to a*b*(1,-1)(1,-1)^T, a*S*(1,0)(1,0)^T and b*S*(0,1)(0,1)^T divided by a+b+S. For probes stack the stated row vectors V, center y and width covariance W. Their single-setting joint expectation is sqrt(det(W)/det(W+V*K*V^T))*exp(-.5*(V*m-y)^T*(W+V*K*V^T)^(-1)*(V*m-y)). All same-setting probes share one thermal strain, and the two separately sampled settings multiply after conditioning on the same tagged device. Empty probe sets have score one. I independently checked literal Gibbs integration of the clamped tagged plane with positive Gauss\u2013Hermite quadrature. For original compliances [0.72,1.36] and residual .97, multipliers [.29,1.72], rest [.73,-.56], clamp -.94, temperature 1.41, and probes ([.86,.91],.1,.37) and ([-.89,.67],-.27,.45), the joint measurement is .09604130374901004. The covariance-based result is .09604130374900821 and the product of single-probe expectations is .06595011785792174. Repeating the first probe gives .209316406499247, also reproduced by one probe with its width divided by sqrt(2). A zero vector gives the correct deterministic Gaussian factor. At the Pareto scaling the limiting compliance jumps have intensity sqrt(gain*scale)/2 times J^(-3/2) dJ, so A=pi*gain*scale/4 and bare A/R is Gamma(.5,1). The same finite tail intensity controls discarded large jumps and expected discarded small mass. Conditioning a PPP law tilted by total^(-theta) on a size-biased picked atom with fraction p gives the Campbell insertion factor p^(-.5)*(1-p)^(theta-.5)*S^(-theta-.5) relative to the remaining bare process. Applying it twice yields independent p~Beta(.5,.5), q~Beta(.5,1), and A/S~Gamma(3/2,1) with the selected original fractions p and (1-p)*q. The original device compliance is S/[(1-p)*(1-q)] and its interval gate must be evaluated jointly with the two marked springs. The bare R marginal persists after the two draws, as tested independently on no-probe cases near both ends, including [21.77,22] giving .00136959248931523 exactly versus quadrature .00136959245978189. Positivity and atomless total boundaries make the finite-N law converge under the filters. My independent numerical calculation uses a positive conditional-Gaussian Gram factor and direct squared-radius integration for the Gamma density. The deterministic calculation reproduces all 30 frozen predictions within 4.818e-6 absolute and 8.385e-6 worst normalized group RMS. A separate power-18 Sobol calculation agrees within 4.687e-6, and a coarse-to-fine deterministic refinement changes at most 1.117e-5. The 314 supported examples span extremes in gain, scale, compliance multipliers, clamp, rest offsets, temperature, opposed and nearly aligned probe vectors, duplicate and zero-vector detectors, both empty and populated settings, and minimum-width and broad total bands. The largest refined checked reference and oracle normalized errors were .000002497 and .001828930. The strongest observed oracle input uses gain .69, scale .43, band [12,22], first setting mult=[1.72,.29], rest=[.73,.73], clamp=1.63, temperature=.42, no probes, and second setting mult=[.29,1.72], same rest, clamp=-1.63, temperature=1.54 and one probe [-.91,-.88], center=1.25 and width=.17. Independent .0103441051423264, reference .0103440552218720, oracle .0103075265603402, absolute oracle difference .0000365785820. The deviation is within scoring tolerance and provides no reference exclusion. The public schema explicitly names the two settings and their fields, the probe container and fields, the original total interval, calibration drive and output conventions. No material API ambiguity or supported defect found. The closest completed sequential-tag-calorimeter concerns partition gates and Gibbs site recapture, while this task imposes a finite mechanical extension with a jointly observed continuous Gaussian strain and deterministic changes of the two compliances/rest lengths. The frozen and validated bytes and archived input, prompt and submitted source hashes all agree, with three distinct fresh unhinted GPT-5.6 Luna High completions under 600 seconds with reward zero and no Harbor exception. Both control replays match their metrics with maxima .000132304 and .386383. The original gate is met with three predominantly physical model failures.",
+  "frozen_source_sha256": {
+    "AUTHOR.md": "7dc838a0abd5bdcaea2127c344924174b4bb620196d729fe15546bd70bd49ba4",
+    "environment/Dockerfile": "30a2c9a3332d6708ee6b435e8be40ee4cd4fdf5614e39726f04e88928fb99444",
+    "environment/README.md": "640505f9cc4abf0cdaaef50e4a0e2741d39182ee6feb6ac690f5d8077d71ba70",
+    "environment/data/calibration.json": "b6be79f0cfb105333d65a768ee9d145c8997c17182b96cb572c2644aae358ed7",
+    "environment/model.py": "a8667c4811157b03076bb63f340e426e32fbc87adc0af24f66d90775f4971a5c",
+    "environment/test_public.py": "92d5d8982f90ed68a37fee4b5da11a5f5de9b889e047647c18e81bc8deb898a9",
+    "instruction.md": "6a5ef18a542d5fd42298ccab151355ecf224974f3b465d9a6299768988739b62",
+    "solution/model.py": "83efe037966ab774da44fa7fe2611f3220a0c325cef3ab862b87d20256b48e70",
+    "solution/solve.sh": "bc0ad4cb71c36a0064d7787dcbac008e37e438e6b6ecbfca0d28c7370d9cf644",
+    "task.toml": "5769a73faf4a6ec77c781f127c713948e5e8ad5b2cbd40cd6520746299ffdaaf",
+    "tests/data/calibration.json": "b6be79f0cfb105333d65a768ee9d145c8997c17182b96cb572c2644aae358ed7",
+    "tests/data/hidden_truth.json": "88ede169dc07dedb9030367b0f3649b2dd6489845e8cf07043e5b5c9cdbe688d",
+    "tests/metadata.json": "920f0c80bf22ccc63a33abd3b48bc1ba9c43f4ca26761899f807c4129b1683bd",
+    "tests/reference.py": "ca53092ce2f48edd1efce75004512ff344955fccfdfb63869573ae162abee846",
+    "tests/test.sh": "74e0598dd777b91b4a639ded0d84e5e5a4ea688344e70a5ae18c2a4e7ff4620c",
+    "tests/test_hidden.py": "53701ff0cea25ca3bdb38e4dd7cdf606d986c9955a8422fe4fbf0b41051931ab"
+  },
+  "trials": [
+    {
+      "trial": "clamped-spring-tag-strain__52W6L8o",
+      "native_session_id": "0b4aeb531ef2421a20d463c057b0b2cb2d2af4e6615c49a3f842f42f77782458",
+      "submitted_model_sha256": "4777bc9413ca3dfcef972c7be44572c50fa4de3e74342221784a738b049852f0",
+      "classification": "physical_model_failure",
+      "finding": "Predominantly physical. The submitted clamped means, covariance, and joint detector factor are correct, and the two size-biased fractions have the right marginal laws. Model.py:77\u2013104 forms a tensor product of the selected shares with an independent marginal inverse half-normal total. Drawing two actual compliance-weighted tags couples that total to the fractions. Restoring only the reciprocal Gamma(3/2) law on the actual remaining compliance, retaining the original gain, tag coordinates, detector routines and total-node order, passes every group. The raw metrics reproduce the completed independence shortcut.",
+      "original_hidden_errors": {
+        "clamp_covariance_and_shared_probes": 0.15584698714237044,
+        "tagged_compliance_and_total_gates": 0.3863824311911849,
+        "retuned_rest_lengths": 0.12295579141554043
+      },
+      "witness": {
+        "cases": [
+          [
+            "clamp_covariance_and_shared_probes",
+            0
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            1
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            2
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            3
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            0
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            1
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            6
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            8
+          ],
+          [
+            "retuned_rest_lengths",
+            6
+          ]
+        ],
+        "frozen": [
+          0.19123212191069644,
+          0.15558806628816224,
+          0.30926709134974056,
+          0.41035457565214106,
+          0.00018796067426309445,
+          0.017915112799647533,
+          0.06819892721654472,
+          0.0007539308333572889,
+          0.31298341235359
+        ],
+        "original": [
+          0.13412921873224143,
+          0.10268905693061643,
+          0.2464171406021246,
+          0.35256483603853717,
+          0.0010854831297510575,
+          0.0258168358693976,
+          0.04252364503178653,
+          0.0067847624164184715,
+          0.2737520916797024
+        ],
+        "repaired": [
+          0.1912469635698847,
+          0.15560355456966737,
+          0.30930083102183215,
+          0.41039549213912596,
+          0.00018804634805914076,
+          0.017917578094567142,
+          0.06820660066977245,
+          0.0007543860374339313,
+          0.3129941852511775
+        ],
+        "authored_shortcut": [
+          0.13412892889296457,
+          0.10268927723513259,
+          0.24641794000935505,
+          0.3525661058430933,
+          0.0010854831297541297,
+          0.02581683587006825,
+          0.042523645031807875,
+          0.0067847624164191316,
+          0.2737522157054721
+        ]
+      },
+      "fitted_gain": 1.093614631947124,
+      "counterfactuals": {
+        "restored_physics": {
+          "clamp_covariance_and_shared_probes": 8.699267760007091e-05,
+          "tagged_compliance_and_total_gates": 0.00011358997962570525,
+          "retuned_rest_lengths": 5.8697930945983344e-05
+        },
+        "authored_shortcut": {
+          "clamp_covariance_and_shared_probes": 0.15584643415247876,
+          "tagged_compliance_and_total_gates": 0.3863823581288774,
+          "retuned_rest_lengths": 0.12295628687273123
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.093614631947124,
+        "original_hidden_errors": {
+          "clamp_covariance_and_shared_probes": 0.15584698714237044,
+          "tagged_compliance_and_total_gates": 0.3863824311911849,
+          "retuned_rest_lengths": 0.12295579141554043
+        },
+        "source_only_repairs_at_original_gain": {
+          "conditional_compliance_only": {
+            "clamp_covariance_and_shared_probes": 0.0001459685460927373,
+            "tagged_compliance_and_total_gates": 0.00012002204626278626,
+            "retuned_rest_lengths": 9.360076968937067e-05
+          }
+        },
+        "native_session_id": "01a22665-d1fb-7f33-af5b-13a1fac89a03",
+        "submitted_model_sha256": "4777bc9413ca3dfcef972c7be44572c50fa4de3e74342221784a738b049852f0",
+        "witnesses": [
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 0,
+            "frozen": 0.19123212191069644,
+            "original": 0.13412921873224143,
+            "conditional_compliance_only": 0.19126500175395078
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 1,
+            "frozen": 0.15558806628816224,
+            "original": 0.10268905693061643,
+            "conditional_compliance_only": 0.1556151374738966
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 2,
+            "frozen": 0.30926709134974056,
+            "original": 0.2464171406021246,
+            "conditional_compliance_only": 0.30932995342068736
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 3,
+            "frozen": 0.41035457565214106,
+            "original": 0.35256483603853717,
+            "conditional_compliance_only": 0.4104352767651941
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 0,
+            "frozen": 0.00018796067426309445,
+            "original": 0.0010854831297510575,
+            "conditional_compliance_only": 0.0001880466242408773
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 1,
+            "frozen": 0.017915112799647533,
+            "original": 0.0258168358693976,
+            "conditional_compliance_only": 0.017917583118311174
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 6,
+            "frozen": 0.06819892721654472,
+            "original": 0.04252364503178653,
+            "conditional_compliance_only": 0.06820659837584458
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 8,
+            "frozen": 0.0007539308333572889,
+            "original": 0.0067847624164184715,
+            "conditional_compliance_only": 0.0007543862999727034
+          },
+          {
+            "group": "retuned_rest_lengths",
+            "index": 6,
+            "frozen": 0.31298341235359,
+            "original": 0.2737520916797024,
+            "conditional_compliance_only": 0.3130091440405387
+          }
+        ]
+      }
+    },
+    {
+      "trial": "clamped-spring-tag-strain__LgxouKU",
+      "native_session_id": "2ca256b733087e7dfa1eb0195b01581eb0a9c79096fa09ad1c3af475ce80ec35",
+      "submitted_model_sha256": "f444052dfa482b769f2e4377b94011bbc488212d3f8b86269b4a646bd6db00b2",
+      "classification": "physical_model_failure",
+      "finding": "Predominantly physical. The source explicitly takes the same arcsine transform for the second residual stick at model.py:23\u201329, overestimating its mean as .5 instead of 1/3. Model.py:127\u2013143 then forms an independent marginal total factor. A second-stick-only repair reduces the error to the common independent-total shortcut and still fails. Applying the correct residual total law while keeping the wrong second stick also fails. Correcting both yields .000124781 maximum at the original gain, preserving all thermal Gaussian and probe calculations.",
+      "original_hidden_errors": {
+        "clamp_covariance_and_shared_probes": 0.16624903065570926,
+        "tagged_compliance_and_total_gates": 0.49362402948497064,
+        "retuned_rest_lengths": 0.22077073455310386
+      },
+      "witness": {
+        "cases": [
+          [
+            "clamp_covariance_and_shared_probes",
+            0
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            1
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            2
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            3
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            0
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            1
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            6
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            8
+          ],
+          [
+            "retuned_rest_lengths",
+            6
+          ]
+        ],
+        "frozen": [
+          0.19123212191069644,
+          0.15558806628816224,
+          0.30926709134974056,
+          0.41035457565214106,
+          0.00018796067426309445,
+          0.017915112799647533,
+          0.06819892721654472,
+          0.0007539308333572889,
+          0.31298341235359
+        ],
+        "original": [
+          0.11570310387016478,
+          0.08472417792053796,
+          0.229593295445763,
+          0.3461840667983425,
+          0.0011004081854793098,
+          0.024610703739768508,
+          0.03385216414738408,
+          0.006264048727252781,
+          0.2450218225199598
+        ],
+        "repaired": [
+          0.19124696356979254,
+          0.1556035545696318,
+          0.3093008310215026,
+          0.4103954921388868,
+          0.00018804634805914084,
+          0.017917578094567142,
+          0.06820660066977245,
+          0.0007543860374339316,
+          0.3129941852510327
+        ],
+        "authored_shortcut": [
+          0.13412892889296457,
+          0.10268927723513259,
+          0.24641794000935507,
+          0.3525661058430933,
+          0.0010854831297541301,
+          0.02581683587006826,
+          0.04252364503180787,
+          0.0067847624164191316,
+          0.27375221570547204
+        ]
+      },
+      "fitted_gain": 1.0936146319471238,
+      "counterfactuals": {
+        "restored_physics": {
+          "clamp_covariance_and_shared_probes": 8.699267702049286e-05,
+          "tagged_compliance_and_total_gates": 0.00011358997909029034,
+          "retuned_rest_lengths": 5.8697920876411066e-05
+        },
+        "authored_shortcut": {
+          "clamp_covariance_and_shared_probes": 0.15584643415247873,
+          "tagged_compliance_and_total_gates": 0.38638235812887745,
+          "retuned_rest_lengths": 0.12295628687273133
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0936146319471238,
+        "original_hidden_errors": {
+          "clamp_covariance_and_shared_probes": 0.16624903065570926,
+          "tagged_compliance_and_total_gates": 0.49362402948497064,
+          "retuned_rest_lengths": 0.22077073455310386
+        },
+        "source_only_repairs_at_original_gain": {
+          "second_selection_only": {
+            "clamp_covariance_and_shared_probes": 0.15584833526196906,
+            "tagged_compliance_and_total_gates": 0.38638240351188097,
+            "retuned_rest_lengths": 0.1229552619902015
+          },
+          "conditional_compliance_only": {
+            "clamp_covariance_and_shared_probes": 0.17514133357203093,
+            "tagged_compliance_and_total_gates": 0.28339506395253905,
+            "retuned_rest_lengths": 0.1926079879288531
+          },
+          "both_physics": {
+            "clamp_covariance_and_shared_probes": 0.00012478072917941355,
+            "tagged_compliance_and_total_gates": 0.00011361633925294754,
+            "retuned_rest_lengths": 8.368014738381995e-05
+          }
+        },
+        "native_session_id": "01a22660-ed51-73d1-9523-e75692d3a0cb",
+        "submitted_model_sha256": "f444052dfa482b769f2e4377b94011bbc488212d3f8b86269b4a646bd6db00b2",
+        "witnesses": [
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 0,
+            "frozen": 0.19123212191069644,
+            "original": 0.11570310387016478,
+            "second_selection_only": 0.13412857725994146,
+            "conditional_compliance_only": 0.16885569977419193,
+            "both_physics": 0.19125942163809928
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 1,
+            "frozen": 0.15558806628816224,
+            "original": 0.08472417792053796,
+            "second_selection_only": 0.10268883285552297,
+            "conditional_compliance_only": 0.12809001181272273,
+            "both_physics": 0.15561062154828315
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 2,
+            "frozen": 0.30926709134974056,
+            "original": 0.229593295445763,
+            "second_selection_only": 0.2464156068649339,
+            "conditional_compliance_only": 0.27912877240626693,
+            "both_physics": 0.30931914199033494
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 3,
+            "frozen": 0.41035457565214106,
+            "original": 0.3461840667983425,
+            "second_selection_only": 0.35256419980184805,
+            "conditional_compliance_only": 0.37397621640767964,
+            "both_physics": 0.41042052275171126
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 0,
+            "frozen": 0.00018796067426309445,
+            "original": 0.0011004081854793098,
+            "second_selection_only": 0.0010854831297548626,
+            "conditional_compliance_only": 0.0001364834107971174,
+            "both_physics": 0.0001880465007491932
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 1,
+            "frozen": 0.017915112799647533,
+            "original": 0.024610703739768508,
+            "second_selection_only": 0.025816835869987533,
+            "conditional_compliance_only": 0.01318379258488134,
+            "both_physics": 0.01791758555370748
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 6,
+            "frozen": 0.06819892721654472,
+            "original": 0.03385216414738408,
+            "second_selection_only": 0.042523645031805016,
+            "conditional_compliance_only": 0.04852278173377879,
+            "both_physics": 0.06820659883456859
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 8,
+            "frozen": 0.0007539308333572889,
+            "original": 0.006264048727252781,
+            "second_selection_only": 0.006784762416419101,
+            "conditional_compliance_only": 0.0005141375977596645,
+            "both_physics": 0.0007543862195957908
+          },
+          {
+            "group": "retuned_rest_lengths",
+            "index": 6,
+            "frozen": 0.31298341235359,
+            "original": 0.2450218225199598,
+            "second_selection_only": 0.2737522590906478,
+            "conditional_compliance_only": 0.25540273483997467,
+            "both_physics": 0.31300562081537575
+          }
+        ]
+      }
+    },
+    {
+      "trial": "clamped-spring-tag-strain__UvSyWF3",
+      "native_session_id": "cf4d4bb2017cc9a2b4214710cbf6bdff26669d3b6a5ef41ff96cbc80bded4929",
+      "submitted_model_sha256": "62533511b5cb05bc0db0015991a0c82b2ee6b48f931834787eba8ded26a02978",
+      "classification": "physical_model_failure",
+      "finding": "Predominantly physical. The archived trajectory and source correctly distinguish the two stick laws and implement conditional clamp covariance including its negative cross term, and both probes in one setting use the same Gaussian sample. Model.py:126\u2013146 integrates marginal original R independently of both mark fractions, breaking the selected compliance and gate law. Conditioning only that total through Gamma(3/2) passes at the unchanged fitted gain and original nodes, retaining the conditional thermal response and all readout fields.",
+      "original_hidden_errors": {
+        "clamp_covariance_and_shared_probes": 0.15584691183249202,
+        "tagged_compliance_and_total_gates": 0.3863823547566861,
+        "retuned_rest_lengths": 0.12295615365608056
+      },
+      "witness": {
+        "cases": [
+          [
+            "clamp_covariance_and_shared_probes",
+            0
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            1
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            2
+          ],
+          [
+            "clamp_covariance_and_shared_probes",
+            3
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            0
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            1
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            6
+          ],
+          [
+            "tagged_compliance_and_total_gates",
+            8
+          ],
+          [
+            "retuned_rest_lengths",
+            6
+          ]
+        ],
+        "frozen": [
+          0.19123212191069644,
+          0.15558806628816224,
+          0.30926709134974056,
+          0.41035457565214106,
+          0.00018796067426309445,
+          0.017915112799647533,
+          0.06819892721654472,
+          0.0007539308333572889,
+          0.31298341235359
+        ],
+        "original": [
+          0.13412877444543755,
+          0.10268917900999416,
+          0.24641740148433683,
+          0.3525657938537548,
+          0.0010854831297550645,
+          0.02581683587000839,
+          0.04252364503180498,
+          0.006784762416419086,
+          0.2737522286117105
+        ],
+        "repaired": [
+          0.19124696356979254,
+          0.1556035545696318,
+          0.3093008310215026,
+          0.4103954921388868,
+          0.00018804634805914084,
+          0.017917578094567142,
+          0.06820660066977245,
+          0.0007543860374339316,
+          0.3129941852510327
+        ],
+        "authored_shortcut": [
+          0.13412892889296457,
+          0.10268927723513259,
+          0.24641794000935507,
+          0.3525661058430933,
+          0.0010854831297541301,
+          0.02581683587006826,
+          0.04252364503180787,
+          0.0067847624164191316,
+          0.27375221570547204
+        ]
+      },
+      "fitted_gain": 1.0936146319471238,
+      "counterfactuals": {
+        "restored_physics": {
+          "clamp_covariance_and_shared_probes": 8.699267702049286e-05,
+          "tagged_compliance_and_total_gates": 0.00011358997909029034,
+          "retuned_rest_lengths": 5.8697920876411066e-05
+        },
+        "authored_shortcut": {
+          "clamp_covariance_and_shared_probes": 0.15584643415247873,
+          "tagged_compliance_and_total_gates": 0.38638235812887745,
+          "retuned_rest_lengths": 0.12295628687273133
+        }
+      },
+      "counterfactual_evidence": {
+        "fitted_gain": 1.0936146319471238,
+        "original_hidden_errors": {
+          "clamp_covariance_and_shared_probes": 0.15584691183249202,
+          "tagged_compliance_and_total_gates": 0.3863823547566861,
+          "retuned_rest_lengths": 0.12295615365608056
+        },
+        "source_only_repairs_at_original_gain": {
+          "conditional_compliance_only": {
+            "clamp_covariance_and_shared_probes": 0.00012702910049362695,
+            "tagged_compliance_and_total_gates": 0.00011347352511342772,
+            "retuned_rest_lengths": 7.61165485808408e-05
+          }
+        },
+        "native_session_id": "01a22660-ead2-7c00-be36-7a45d7aa6ae9",
+        "submitted_model_sha256": "62533511b5cb05bc0db0015991a0c82b2ee6b48f931834787eba8ded26a02978",
+        "witnesses": [
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 0,
+            "frozen": 0.19123212191069644,
+            "original": 0.13412877444543755,
+            "conditional_compliance_only": 0.19125909623766912
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 1,
+            "frozen": 0.15558806628816224,
+            "original": 0.10268917900999416,
+            "conditional_compliance_only": 0.1556119279357117
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 2,
+            "frozen": 0.30926709134974056,
+            "original": 0.24641740148433683,
+            "conditional_compliance_only": 0.3093217943143804
+          },
+          {
+            "group": "clamp_covariance_and_shared_probes",
+            "index": 3,
+            "frozen": 0.41035457565214106,
+            "original": 0.3525657938537548,
+            "conditional_compliance_only": 0.4104242253395532
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 0,
+            "frozen": 0.00018796067426309445,
+            "original": 0.0010854831297550645,
+            "conditional_compliance_only": 0.00018804640077439163
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 1,
+            "frozen": 0.017915112799647533,
+            "original": 0.02581683587000839,
+            "conditional_compliance_only": 0.017917589046277185
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 6,
+            "frozen": 0.06819892721654472,
+            "original": 0.04252364503180498,
+            "conditional_compliance_only": 0.06820659896619106
+          },
+          {
+            "group": "tagged_compliance_and_total_gates",
+            "index": 8,
+            "frozen": 0.0007539308333572889,
+            "original": 0.006784762416419086,
+            "conditional_compliance_only": 0.0007543860581354212
+          },
+          {
+            "group": "retuned_rest_lengths",
+            "index": 6,
+            "frozen": 0.31298341235359,
+            "original": 0.2737522286117105,
+            "conditional_compliance_only": 0.31300105558580243
+          }
+        ]
+      }
+    }
+  ],
+  "native_session_id_format": "sha256",
+  "archived_review_sha256": "b547efd356e19d3d9b6bb20fa64f3fef6d5cb5af14858826dc1e38fb48cbddab"
+}

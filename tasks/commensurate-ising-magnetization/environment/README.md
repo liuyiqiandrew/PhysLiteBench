@@ -1,0 +1,9 @@
+# Commensurate Ising magnetization
+
+A ring of N Ising spins has two consecutive arcs, with N a multiple of ten. Arc 0 has `split_code*N/10` spins and arc 1 has the remaining spins. Seam 0 connects the last spin of arc 0 to the first spin of arc 1, and seam 1 connects the last spin of arc 1 to the first of arc 0. A wall means opposite spins across a bond. Each bond contributes weight one without a wall. A wall on an ordinary bond of arc i contributes `gain*rates[i]/N`. A wall on seam i contributes exp(−gain*seam_energy[i]). The spin ensemble is normalized over the whole ring.
+
+Keep the shot only if the exact number of positive spins in the whole ring equals the number of spins in arc `anchor` plus `offset`. In the kept ensemble, `wall_reads[i]` requires that exact number of ordinary walls in arc i, or −1 for any. `seam_reads[i]` is 0 for no wall, 1 for a wall, and −1 for either. A nonnull `probe` weights the record by exp(−(P−center)²/(2*width²)), where P is the fraction of positive spins in `probe.arc` in that same shot. A null probe gives weight one.
+
+For `observable="magnetization_record"` return the N→∞ conditional mean of the weighted record given the exact total positive-spin count. All counts and wall tests are made at finite N. Split code is an integer in [3,7], anchor is 0 or 1 and offset is an integer in [−3,3]. Rates lie in [.34,1.36] and seam energies in [−1.07,1.07]. Wall reads apart from −1 are integers in [0,6]. Probe arc is 0 or 1, center in [0,1] and width in [.17,.72].
+
+For `observable="reference_wall"` use only `drive` in [.27,1.66]. Return the mean count gain times drive from a separate source. Gain lies in [.69,1.31]. Calibration rows contain `input`, `value` and positive `sigma`. Implement `Model.fit(records)` storing self.gain and returning self, and `Model.predict(experiments)` returning a one-dimensional NumPy array in input order including empty input.

@@ -1,0 +1,5 @@
+# Seam-conditioned Ising domains
+
+This original low-temperature Ising problem uses domain walls, finite-size scaling and constrained spin ensembles from [Princeton's physics preliminary exams](https://phy.princeton.edu/academics/graduate-program/degree-requirements/preliminary-exams). Walls survive as finite counts inside each arc, and the seam odds and ring parity retain the endpoint spin populations. An exact arc magnetization fixes the total length of the positive domains and that of the negative domains separately.
+
+For fixed endpoints and wall count, the oracle uses the two independent uniform run partitions. A probe's spin depends on the cumulative lengths before and after its possible run. The reference instead splits the trajectory at the probe and convolves the corresponding occupation densities, including the subarc point masses for zero walls. Exact finite compositions check that convolution. The completed shortcut retains the correct arc counts and seam coupling but uses the overall positive fraction as the probability of a positive spin at the chosen probe.

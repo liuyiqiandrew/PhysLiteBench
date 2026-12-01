@@ -1,0 +1,5 @@
+# Bridge resistor heat recurrence
+
+This original circuit problem develops current division and power selection from [Princeton's physics preliminary examinations](https://phy.princeton.edu/academics/graduate-program/degree-requirements/preliminary-exams). Each arm sum converges to a positive stable law of index 1/2. The two measurement settings share the arm sums, and each setting changes the bridge current distribution before drawing.
+
+Given an arm total, the heat weight inside that arm is proportional to its resistance fractions. The repeated-resistor moment conditioned on the total follows by inserting a point of the arm Poisson process and using the stable density for the remaining sum. The restricted moment depends on the observed arm total. For the independent reference, the same insertion is integrated in the opposite order, tilting the distribution of the residual sum by its inverse square root. The inserted fraction has a Beta(3/2,1/2) measure and sets the total resistance by dividing the residual by one minus that fraction. The completed shortcut uses the unconditional Beta fraction measure independently of the common arm total.

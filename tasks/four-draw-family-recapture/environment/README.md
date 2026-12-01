@@ -1,0 +1,15 @@
+# Four draw family recapture
+
+A Gaussian tree has families and two banks of sites inside every family. Write r=`base_ratio` and a=`parent_power`. The ratios at the family and the two bank levels are 4*a²*r, r and r. A level of ratio rᵢ and variance coefficient vᵢ uses floor(exp(N*rᵢ*vᵢ)) actual entries of independent centered Gaussian energy X with variance N*gain²*vᵢ. The three entries of `variances` are in family, bank 0, bank 1 order. Every family energy is reused by all its sites.
+
+At each level put cᵢ=sqrt(2*rᵢ)/gain and replace its Gaussian by X+N*cᵢ*gain²*vᵢ−log(N)/(2*cᵢ). A site's original energy is its family replacement plus its site replacement and its bank's entry of `offsets`. Use inverse temperature beta=2*c of the bank levels, using the actual gain.
+
+Draw two sites independently from the original full Gibbs law, conditional on the frozen tree. Require their actual family to agree and call it the selected family. The two entries of `prepare_reads` additionally require each drawn bank to be 0, 1, or −1 to accept either. Within that family let Tᵢ be the sum of exp(−beta*(site replacement plus its bank offset)) over bank i, excluding the family term. If `total_band` is nonnull require T₀+T₁ to be in that interval. If `share_probe` is nonnull it is an object with `center` and `width`. Multiply the record by exp(−(P−center)²/(2*width²)), with P=T₁/(T₀+T₁).
+
+Then draw two more sites independently within the selected family, one for each entry of `settings`. Each setting contains `shifts` with two bank entries and `read` of 0, 1 or −1. Start from the original energies and lower the site energies in each bank by their shift. Normalize over all sites in the family before applying the bank read. No settings depend on which particular sites were drawn during preparation.
+
+For the `pattern` field, draw indices 0 and 1 refer to preparation and 2 and 3 refer to the settings. Actual site identity includes the bank and family. `"any"` imposes no further read. `"first_pair"` requires equality of sites 0 and 1, and `"last_pair"` equality of sites 2 and 3. `"all_four"` requires all four to be the same actual site. `"separate_pairs"` requires equality within both pairs and two different actual sites across the pairs.
+
+For `observable="family_record"` return the limiting expected score including the original same-family event, preparation reads, later reads and pattern. Set the score to zero on any failed gate. Use parent_power in [.14,.36], base_ratio in [.49,.70], and variances in [.59,1.21]. Offset magnitudes are at most .41, shifts at most .53. A total band increases within [.23,31] with width at least .21. The share probe center lies in [0,1] and width in [.19,.64].
+
+For `observable="warm_energy"` use only variance and inverse_temperature in [.089,.33]. Return the limiting mean Gaussian energy X per N of one unrestricted catalogue at ratio .54. Gain lies in [.69,1.31]. `Model.fit(records)` receives `input`, `value` and positive `sigma`, sets self.gain and returns self. `Model.predict(experiments)` returns a one-dimensional NumPy array in input order including empty input.

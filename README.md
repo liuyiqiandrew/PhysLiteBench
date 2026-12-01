@@ -1,6 +1,10 @@
 # PhysLiteBench
 
-This release contains **50 physics benchmark tasks**, with the original 13 snapshots and 37 reviewed additions. Each addition scored zero in three completed fresh unhinted GPT-5.6 Luna High runs and passed independent physics review. [Task roster](results/task-roster.json) · [50-task release evidence](results/expansion-20261128/README.md) · [Physics and interfaces](TASKS.md)
+This release contains **100 physics benchmark tasks**, with the original 13 snapshots and 87 reviewed additions. All 100 scored zero in three completed unhinted GPT-5.6 Luna High qualification attempts. [Task roster](results/task-roster.json) · [Fifty new tasks](results/expansion-20261130/new-tasks.md) · [Physics and interfaces](TASKS.md)
+
+<!-- luna-high-release-results -->
+**Luna High** scored **0/300** on unhinted qualification, with zero timeouts. The interim paired study measured **4.2%** with general hints and **20.8%** with physics hints (48 attempts per condition across 48 tasks). [Success rates, physics audit and evidence](results/expansion-20261130/README.md)
+<!-- end luna-high-release-results -->
 
 ## Run the November tasks
 
@@ -11,7 +15,7 @@ python3 scripts/run_science.py tasks/crossbar-finite-site-latch --agent oracle -
 python3 scripts/run_candidate_matrix.py crossbar-finite-site-latch --conditions oracle shortcut plain --workers 1 --label release-check
 ```
 
-The published [qualification evidence](results/expansion-20261128/README.md) records the pinned model, effort, controls and task hashes. The October studies below retain the task sets stated in their reports.
+The published [qualification evidence](results/expansion-20261130/README.md) records the pinned model, effort, controls and task hashes. The October studies below retain the task sets stated in their reports.
 
 ## Current presentation and reproducible analysis
 

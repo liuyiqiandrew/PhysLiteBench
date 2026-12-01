@@ -1,0 +1,5 @@
+# Twin-Fock parity echo
+
+The matched-count enhancement comes from the two arcsine edges of the twin-Fock output. At each logarithmic edge depth the balanced even probabilities have a known central-binomial scale. A small rotation away from balance mixes the even and odd probabilities through the local oscillator frequency of the normalized associated Legendre equation. Below the resolution depth the prepared parity persists. Above it the phase sweeps rapidly in the count while nearby fixed count shifts have negligible phase offset. Equal magnitudes of imbalance keep the two phase corrections correlated at that depth, even though each measurement is independent given its physical controls.
+
+The oracle uses exact parity-sector cosine moments. The reference averages the common fast phase directly and verifies the edge and balance coefficients against finite bosonic rotations generated in the Fock basis. The completed shortcut uses the separate fast-phase averages for the two resolved probabilities.

@@ -1,0 +1,17 @@
+# Synchronized color sectors
+
+Four catalogues, numbered 0 through 3, each contain floor(exp(N*ratio*v_i)) actual labels, where v_i is variances[i]. Independent centered Gaussian energies X_i have variance N*gain²*v_i. For a label in catalogue i define c=sqrt(2*ratio)/gain, t_i=X_i+N*c*gain²*v_i, and x_i=t_i/sqrt(N).
+
+The labels carry discrete thermal sector numbers, called colors. The number of possible colors is M=floor(exp(color_cost*sqrt(N))). Catalogue 0 carries one A color and catalogue 3 carries one B color, uniform on the M colors. Each label in catalogue i=1,2 has two colors A and B. With probability amplitudes[i-1]*exp(-color_cost*sqrt(N)/2) it is synchronized. In that case choose a single uniform color and use it for both. Otherwise choose A and B independently and uniformly. Agreement by chance does not change the label's synchronization status. All label draws are independent of other labels and of the energies.
+
+An allowed configuration chooses one label from each catalogue. The three A colors in catalogues 0,1,2 must agree. The three B colors in catalogues 1,2,3 must agree. These rules use the actual colors, including their reuse in different configurations.
+
+Require exactly one label in catalogue 0 with t_0 in windows[0], and exactly one in catalogue 3 with t_3 in windows[1]. Mark these two labels. For pulse="align", set the marked label's B color in catalogue 3 equal to the marked label's A color in catalogue 0. No other label property changes. For pulse="raw", leave both colors as drawn. The original sample and the resulting two marks and colors are shared by both settings.
+
+Each setting makes one Gibbs draw from all allowed configurations at inverse temperature c+detune/sqrt(N). The energy is sum_i(t_i-fields[i]*x_i). If pulse="align" and a configuration uses both marked labels, add an energy of color_cost*sqrt(N)/(2*c)+offset for each synchronized label in the configuration. The two draws are independent given the sample. A setting with no allowed configurations gives no record.
+
+Each setting's read requires tags="neither", "left", "right", "both", or "any" for the chosen configuration. Left and right mean only the marked label from catalogue 0 or 3 respectively. The read also requires exactly sync synchronized labels, where sync is 0, 1, 2 or -1 for any count. If band is nonnull also require the bare x_1 in that interval.
+
+For observable "sector_record" return the N→∞ limit of N times the probability of the marking event and both reads. Keys are observable, variances, ratio, color_cost, amplitudes, windows, pulse, and settings. Each of the two settings has fields, detune, offset and read. variances has four entries in [.56,1.31], ratio is in [.33,.8], color_cost in [.27,1.12], and the two amplitudes in [.39,.95]. Field, detune and offset magnitudes are at most 1.08. Windows and nonnull bands are increasing intervals with endpoints in [-1.51,1.51].
+
+For observable "warm_energy" use only observable, variance in [.56,1.31] and inverse_temperature in [.083,.34]. A single unrestricted catalogue of the same type has ratio=.53 and no fields. Return its limiting Gibbs mean energy per N. gain is in [.69,1.31]. Calibration rows contain input, value and positive sigma. Implement Model.fit(records), storing self.gain and returning self, and Model.predict(experiments), returning a one-dimensional NumPy array in input order including empty input.

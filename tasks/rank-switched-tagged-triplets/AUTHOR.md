@@ -1,0 +1,5 @@
+# Rank-switched tagged triplets
+
+The two port constraints of a chain have different ranks on different subsets of live catalogues. If all three catalogues are free, every pair in a triplet must carry one projected matching cost, in addition to the full two-constraint cost. If one catalogue is pinned by its tag, both remaining catalogues have fixed ports. With two tags the remaining port solves two equations only for certain offsets. The activation energy keeps all compatible tag sectors at the same critical order. Its detuning correction survives.
+
+The oracle integrates the allowed Gaussian regions in sections along two coordinates. The reference subtracts disjoint pair-violation regions from the total-energy cone and verifies projected counts by exact modular enumeration. Both compute recapture of actual labels from the tag atoms, because ordinary compatible labels have vanishing marginal mass. The completed shortcut applies the full entropy cost without its projected pair costs and treats one-free-label port solutions as generically compatible.
