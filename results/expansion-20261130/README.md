@@ -4,13 +4,13 @@ The roster includes the original 13 tasks and 87 reviewed additions. The 50 task
 
 ## GPT-5.6 Luna High success rates
 
-Interim snapshot from Dec. 1, 2026 at 4:32 PM EST. The hint rows use the same 100 tasks and 200 matched task and repetition pairs out of 300 planned. Across both conditions, 400 of 600 attempts have reported outcomes. In the first scheduled repetition across all 100 tasks, general hints yielded 5/100 passes and physics hints yielded 18/100 passes.
+The paired hint study finished on Dec. 1, 2026 at 10:52 PM EST. It covers all 100 tasks with three fresh attempts per hint condition for each task.
 
 | Condition | Passes / attempts | Pass rate | Scored failures | Agent timeouts | Verifier timeouts | Other execution errors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Unhinted qualification | 0 / 300 | 0.0% | 300 | 0 | 0 | 0 |
-| General hint | 15 / 200 | 7.5% | 144 | 35 | 1 | 5 |
-| Physics hint | 43 / 200 | 21.5% | 120 | 32 | 0 | 5 |
+| General hint | 29 / 300 | 9.7% | 217 | 48 | 1 | 5 |
+| Physics hint | 70 / 300 | 23.3% | 177 | 47 | 1 | 5 |
 
 The unhinted row reports the trials used to select the tasks, so it measures qualification. The general hint tells the solver to check and test its implementation. The physics hint gives a task-specific physical principle. Each matched pair uses the same task inputs, grader, runtime and time limits. Task and condition order were shuffled before running. [Frozen hint plan with exact prompts](hint-plan.json)
 
